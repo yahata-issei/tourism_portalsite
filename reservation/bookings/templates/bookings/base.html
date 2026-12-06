@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}御手水の滝キャンプ場{% endblock %}</title>
+    <style>
+        body {
+            margin: 0;
+            background: #f3f6f1;
+            color: #24332a;
+            font-family: sans-serif;
+        }
+        header {
+            padding: 18px 24px;
+            background: #254a37;
+            color: white;
+        }
+        main {
+            max-width: 720px;
+            margin: 32px auto;
+            padding: 28px;
+            background: white;
+            border-radius: 12px;
+        }
+        label {
+            display: block;
+            margin: 18px 0 6px;
+            font-weight: bold;
+        }
+        input, select {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #b7c3ba;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+        button, .button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            border: 0;
+            border-radius: 6px;
+            background: #286044;
+            color: white;
+            font-size: 1rem;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .help, .notice {
+            color: #53645a;
+            line-height: 1.7;
+        }
+        .errorlist {
+            color: #b42318;
+        }
+        .summary {
+            padding: 16px;
+            background: #f3f6f1;
+            border-radius: 8px;
+            line-height: 1.9;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <strong>御手水の滝キャンプ場</strong>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

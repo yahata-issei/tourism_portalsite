@@ -1,21 +1,27 @@
 from django.contrib import admin
-from .models import Booking, Campsite, Site
+
+from .models import Booking, Site
 
 
-class SiteInline(admin.TabularInline):
-    model = Site
-    extra = 1
-
-
-@admin.register(Campsite)
-class CampsiteAdmin(admin.ModelAdmin):
-    list_display = ("name", "location")
-    search_fields = ("name", "location")
-    inlines = [SiteInline]
+@admin.register(Site)
+class SiteAdmin(admin.ModelAdmin):
+    list_display = ("name", "capacity", "price_per_night")
+    search_fields = ("name",)
 
 
 @admin.register(Booking)
 class BookingAdmin(admin.ModelAdmin):
-    list_display = ("guest_name", "site", "check_in", "check_out")
-    list_filter = ("check_in", "site__campsite")
-    search_fields = ("guest_name", "guest_email")
+    list_display = (
+        "reservation_code",
+        "site",
+        "check_in",
+        "check_out",
+        "people",
+        "name",
+        "phone",
+        "status",
+        "created_at",
+    )
+    list_filter = ("status", "check_in")
+    search_fields = ("name", "phone", "email", "site__name")
+    readonly_fields = ("reservation_code", "created_at")

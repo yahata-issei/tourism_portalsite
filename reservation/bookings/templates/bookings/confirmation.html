@@ -1,0 +1,26 @@
+{% extends "bookings/base.html" %}
+
+{% block title %}予約完了 | 御手水の滝キャンプ場{% endblock %}
+
+{% block content %}
+<h1>予約が確定しました</h1>
+
+<p>以下の内容で予約を受け付けました。</p>
+
+<div class="summary">
+    <strong>予約番号：</strong>{{ booking.reservation_code }}<br>
+    <strong>区画：</strong>{{ booking.site.name }}<br>
+    <strong>チェックイン：</strong>{{ booking.check_in|date:"Y年n月j日" }}<br>
+    <strong>チェックアウト：</strong>{{ booking.check_out|date:"Y年n月j日" }}<br>
+    <strong>泊数：</strong>{{ booking.nights }}泊<br>
+    <strong>人数：</strong>{{ booking.people }}名<br>
+    <strong>予約者：</strong>{{ booking.name }}<br>
+    <strong>電話番号：</strong>{{ booking.phone }}<br>
+    <strong>メールアドレス：</strong>{{ booking.email }}<br>
+    <strong>料金：</strong>{{ booking.total_price }}円
+</div>
+
+<p class="notice">オンライン決済はありません。</p>
+
+<a class="button" href="{% url 'bookings:create' %}">予約ページに戻る</a>
+{% endblock %}
