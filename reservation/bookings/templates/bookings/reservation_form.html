@@ -1,0 +1,37 @@
+{% extends "bookings/base.html" %}
+
+{% block title %}区画予約 | 御手水の滝キャンプ場{% endblock %}
+
+{% block content %}
+<h1>キャンプ場の区画予約</h1>
+
+<p class="notice">
+    1区画の定員は6名、料金は1泊1,000円です。
+    予約は申し込み時点で確定します。オンライン決済はありません。
+</p>
+<p class="help">
+    チェックアウト日は宿泊日数に含みません。
+    予約済みの日程を選んだ場合は、別の区画または日程を選び直してください。
+</p>
+
+<form method="post">
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+        {{ form.non_field_errors }}
+    {% endif %}
+
+    {% for field in form %}
+        <div>
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.help_text %}
+                <p class="help">{{ field.help_text }}</p>
+            {% endif %}
+            {{ field.errors }}
+        </div>
+    {% endfor %}
+
+    <button type="submit">予約を確定する</button>
+</form>
+{% endblock %}
