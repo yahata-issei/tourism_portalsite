@@ -31,7 +31,9 @@ ROOT_URLCONF = "config.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [BASE_DIR.parent / "portal" / "themes" / "tourism-portal",],
+        "DIRS": [
+            BASE_DIR.parent / "portal" / "themes" / "tourism-portal",
+        ],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -74,5 +76,7 @@ USE_I18N = True
 USE_TZ = True
 
 STATIC_URL = "static/"
-STATICFILES_DIRS = [BASE_DIR.parent / "portal" / "themes" / "tourism-portal",]
+STATICFILES_DIRS = [
+    BASE_DIR.parent / "portal" / "themes" / "tourism-portal",
+]
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
