@@ -734,4 +734,10 @@ a {
     *::after {
         transition-duration: 0.01ms !important;
     }
+    .access-map {
+    width: 100%;          /* 右側の枠いっぱいの幅に広げる */
+    height: 320px;        /* 地図の高さ（お好みで変更可能） */
+    border: 0;            /* 周囲の細い枠線を消す */
+    border-radius: 16px;  /* 他のカードと合わせて角を丸くする */
+}
 }
