@@ -735,9 +735,16 @@ a {
         transition-duration: 0.01ms !important;
     }
     .access-map {
-    width: 100%;          /* 右側の枠いっぱいの幅に広げる */
-    height: 320px;        /* 地図の高さ（お好みで変更可能） */
-    border: 0;            /* 周囲の細い枠線を消す */
+    width: 100%;          /* 枠の横幅いっぱいに広げる */
+    height: 380px;        /* 地図の高さ（もっと縦長にしたい場合は 450px などに変更） */
+    flex: 1;
+    border: 0;
     border-radius: 16px;  /* 他のカードと合わせて角を丸くする */
+}
+
+@media (min-width: 769px) {
+    .access-section {
+        grid-template-columns: 1fr 1.3fr;  /* 右側の地図エリアを広く確保する */
+    }
 }
 }
