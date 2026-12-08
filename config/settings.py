@@ -32,7 +32,7 @@ TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
         "DIRS": [
-            BASE_DIR.parent / "portal" / "themes" / "tourism-portal",
+            BASE_DIR / "portal" / "themes" / "tourism-portal",
         ],
         "APP_DIRS": True,
         "OPTIONS": {
