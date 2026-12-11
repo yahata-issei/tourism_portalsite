@@ -1,4 +1,4 @@
-from pathlib import Path
+﻿from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -77,6 +77,6 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 STATICFILES_DIRS = [
-    BASE_DIR.parent / "portal" / "themes" / "tourism-portal",
+    BASE_DIR / "portal" / "themes" / "tourism-portal",
 ]
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
