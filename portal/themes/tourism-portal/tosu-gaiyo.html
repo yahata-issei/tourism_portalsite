@@ -1,0 +1,89 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>鳥栖市の概要｜鳥栖市観光案内</title>
+  <link rel="stylesheet" href="{% static 'common-style.css' %}">
+</head>
+<body>
+
+  <!-- 共通ヘッダー -->
+  <div id="common-header"></div>
+
+  <main>
+    <div class="page-banner">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="/">トップページ</a> &gt; <span>鳥栖市の概要</span>
+        </div>
+        <h1>鳥栖市の概要・歴史と特色</h1>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <!-- 基本データ -->
+        <div class="content-box">
+          <h2>鳥栖市の基本データ</h2>
+          <p style="margin-bottom: 22px;">
+            佐賀県の最東端に位置し、福岡県久留米市や小郡市、基山町などと隣接する都市です。古くから交通の要衝として栄え、現在も九州全域を結ぶ物流・鉄道・スポーツの拠点都市として発展を続けています。
+          </p>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-label">人口</div>
+              <div class="stat-value">約 74,000 人</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">面積</div>
+              <div class="stat-value">71.72 km²</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">市の花</div>
+              <div class="stat-value">ハナショウブ</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">市の木</div>
+              <div class="stat-value">モチノキ</div>
+            </div>
+          </div>
+
+          <h2>鳥栖市を象徴する4つの特色</h2>
+          <div class="feature-list">
+            <div class="feature-card">
+              <h3>1. 九州のクロスロード（鉄道・高速道路）</h3>
+              <p>九州自動車道・長崎自動車道・大分自動車道が交差する鳥栖JCTと、JR鹿児島本線・長崎本線・九州新幹線が結節する鉄道の街です。</p>
+            </div>
+            <div class="feature-card">
+              <h3>2. 江戸時代から続く「田代売薬」</h3>
+              <p>富山・大和・近江と並び称される日本四大売薬の一つ「田代売薬」発祥の地。現在も多くの製薬工場や研究施設が立地しています。</p>
+            </div>
+            <div class="feature-card">
+              <h3>3. 熱狂のスポーツタウン</h3>
+              <p>Jリーグ「サガン鳥栖」やバレーボール「SAGA久光スプリングス」などトップチームが本拠地を置き、街全体でスポーツを応援しています。</p>
+            </div>
+            <div class="feature-card">
+              <h3>4. 名物グルメ（かしわうどん・焼麦）</h3>
+              <p>JR鳥栖駅ホームの立ち食いで半世紀以上愛される「かしわうどん」や、玉ねぎの甘みが詰まった「鳥栖焼麦（しゃおまい）」が名物です。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="back-nav">
+          <a href="/" class="btn-outline">← トップページへ戻る</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 共通フッター -->
+  <div id="common-footer"></div>
+
+  <script src="{% static 'kanko-data.js' %}"></script>
+  <script>
+    renderCommonLayout('about');
+  </script>
+</body>
+</html>
