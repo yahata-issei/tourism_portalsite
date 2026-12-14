@@ -1,0 +1,117 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>観光名所詳細｜鳥栖市観光案内</title>
+  <link rel="stylesheet" href="{% static 'common-style.css' %}">
+</head>
+<body>
+
+  <!-- 共通ヘッダー -->
+  <div id="common-header"></div>
+
+  <main>
+    <!-- ページ上部バナー -->
+    <div class="page-banner">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="/">トップページ</a> &gt; <span>観光名所詳細</span> &gt; <span id="breadcrumb-name">読み込み中...</span>
+        </div>
+        <h1 id="banner-title">観光名所詳細</h1>
+      </div>
+    </div>
+
+    <!-- 詳細コンテンツ領域 -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <article id="detail-container" class="detail-card"></article>
+      </div>
+    </section>
+  </main>
+
+  <!-- 共通フッター -->
+  <div id="common-footer"></div>
+
+  <script src="{% static 'kanko-data.js' %}"></script>
+  <script>
+    renderCommonLayout('detail');
+
+    // URLの ?id=1〜7 を取得して該当スポットを表示
+    const params = new URLSearchParams(window.location.search);
+    const spotId = Number(params.get('id')) || 1;
+    const spot = TOSU_SPOTS.find(item => item.id === spotId) || TOSU_SPOTS[0];
+
+    document.title = `${spot.name}｜鳥栖市観光案内`;
+    document.getElementById('breadcrumb-name').textContent = spot.name;
+    document.getElementById('banner-title').textContent = spot.name;
+
+    const detailContainer = document.getElementById('detail-container');
+    detailContainer.innerHTML = `
+      <img src="${spot.image}" alt="${spot.name}" class="detail-hero-img">
+      <div class="detail-body">
+        <div class="detail-meta-top">
+          <span class="badge-blue">${spot.category}</span>
+          <span class="badge-area">📍 ${spot.area}</span>
+        </div>
+
+        <h2 class="detail-title">${spot.name}</h2>
+        <p class="detail-description">${spot.description}</p>
+
+        <div class="highlights-box">
+          <h3>このスポットの見どころ</h3>
+          <ul>
+            ${spot.highlights.map(point => `<li>${point}</li>`).join('')}
+          </ul>
+        </div>
+
+        <table class="info-table">
+          <tbody>
+            <tr>
+              <th>所在地</th>
+              <td>${spot.area}</td>
+            </tr>
+            <tr>
+              <th>営業時間</th>
+              <td>${spot.hours}</td>
+            </tr>
+            <tr>
+              <th>定休日</th>
+              <td>${spot.holiday}</td>
+            </tr>
+            <tr>
+              <th>料金目安</th>
+              <td>${spot.price}</td>
+            </tr>
+            <tr>
+              <th>アクセス</th>
+              <td>${spot.access}</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- 外部URLによる予約ボタン -->
+        <div class="reservation-cta-box">
+          <h3>チケット購入・体験・施設予約</h3>
+          <p>外部の公式予約サイト・提携予約ページ（新しいタブ）へ移動して予約手続きを行えます。</p>
+          <div class="cta-buttons">
+            <a href="${spot.reserveUrl}" target="_blank" rel="noopener noreferrer" class="btn-reserve">
+              <span>${spot.reserveLabel}</span>
+              <span>↗</span>
+            </a>
+            <a href="${spot.asoboUrl}" target="_blank" rel="noopener noreferrer" class="btn-asobo">
+              <span>あそぼーさが掲載ページを見る</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="back-nav">
+          <a href="/" class="btn-outline">← トップページの観光名所一覧へ戻る</a>
+        </div>
+      </div>
+    `;
+  </script>
+</body>
+</html>
