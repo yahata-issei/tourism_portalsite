@@ -1,8 +1,64 @@
+from datetime import date
+
 from django.db import transaction
 from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import BookingForm
 from .models import Booking, Site
+
+PENDING_BOOKING_SESSION_KEY = "pending_booking_data"
+BOOKING_HISTORY_SESSION_KEY = "booking_history_codes"
+
+
+def _build_preview_data(raw_data):
+    if not raw_data:
+        return None
+
+    site = get_object_or_404(Site, pk=raw_data["site_id"])
+    check_in = date.fromisoformat(raw_data["check_in"])
+    check_out = date.fromisoformat(raw_data["check_out"])
+    nights = max((check_out - check_in).days, 0)
+    total_price = nights * site.price_per_night
+
+    return {
+        "site": site,
+        "check_in": check_in,
+        "check_out": check_out,
+        "nights": nights,
+        "total_price": total_price,
+        "people": raw_data["people"],
+        "name": raw_data["name"],
+        "phone": raw_data["phone"],
+        "email": raw_data["email"],
+    }
+
+
+def _get_session_bookings_with_totals(history_codes):
+    if not history_codes:
+        return []
+
+    bookings_by_code = {
+        str(booking.reservation_code): booking
+        for booking in Booking.objects.select_related("site").filter(
+            reservation_code__in=history_codes
+        )
+    }
+
+    items = []
+    for code in history_codes:
+        booking = bookings_by_code.get(str(code))
+        if not booking:
+            continue
+        nights = max((booking.check_out - booking.check_in).days, 0)
+        total_price = nights * booking.site.price_per_night
+        items.append(
+            {
+                "booking": booking,
+                "nights": nights,
+                "total_price": total_price,
+            }
+        )
+    return items
 
 
 def reservation_create(request):
@@ -10,9 +66,63 @@ def reservation_create(request):
         form = BookingForm(request.POST)
 
         if form.is_valid():
-            site_id = form.cleaned_data["site"].pk
-            check_in = form.cleaned_data["check_in"]
-            check_out = form.cleaned_data["check_out"]
+            request.session[PENDING_BOOKING_SESSION_KEY] = {
+                "site_id": form.cleaned_data["site"].pk,
+                "check_in": form.cleaned_data["check_in"].isoformat(),
+                "check_out": form.cleaned_data["check_out"].isoformat(),
+                "people": form.cleaned_data["people"],
+                "name": form.cleaned_data["name"],
+                "phone": form.cleaned_data["phone"],
+                "email": form.cleaned_data["email"],
+            }
+            return redirect("bookings:confirm")
+    else:
+        pending_data = request.session.get(PENDING_BOOKING_SESSION_KEY)
+        if pending_data:
+            initial_data = {
+                "site": pending_data.get("site_id"),
+                "check_in": pending_data.get("check_in"),
+                "check_out": pending_data.get("check_out"),
+                "people": pending_data.get("people"),
+                "name": pending_data.get("name"),
+                "phone": pending_data.get("phone"),
+                "email": pending_data.get("email"),
+            }
+            form = BookingForm(initial=initial_data)
+        else:
+            form = BookingForm()
+
+    history_codes = request.session.get(BOOKING_HISTORY_SESSION_KEY, [])
+    booking_history = _get_session_bookings_with_totals(history_codes)
+
+    return render(
+        request,
+        "bookings/reservation_form.html",
+        {
+            "form": form,
+            "booking_history": booking_history,
+        },
+    )
+
+
+def reservation_confirm(request):
+    pending_data = request.session.get(PENDING_BOOKING_SESSION_KEY)
+    if not pending_data:
+        return redirect("bookings:create")
+
+    preview = _build_preview_data(pending_data)
+    error_message = None
+
+    if request.method == "POST":
+        action = request.POST.get("action")
+
+        if action == "back":
+            return redirect("bookings:create")
+
+        if action == "submit":
+            site_id = preview["site"].pk
+            check_in = preview["check_in"]
+            check_out = preview["check_out"]
 
             with transaction.atomic():
                 site = Site.objects.select_for_update().get(pk=site_id)
@@ -25,31 +135,70 @@ def reservation_create(request):
                 ).exists()
 
                 if overlapping_booking:
-                    form.add_error(
-                        "site",
-                        "選択した日程はすでに予約されています。別の区画か日程を選んでください。",
+                    error_message = (
+                        "選択した日程はすでに予約されています。"
+                        "「内容を修正する」から別の区画か日程を選び直してください。"
                     )
                 else:
-                    booking = form.save(commit=False)
-                    booking.site = site
-                    booking.status = Booking.Status.CONFIRMED
+                    booking = Booking(
+                        site=site,
+                        check_in=check_in,
+                        check_out=check_out,
+                        people=preview["people"],
+                        name=preview["name"],
+                        phone=preview["phone"],
+                        email=preview["email"],
+                        status=Booking.Status.CONFIRMED,
+                    )
                     booking.save()
+
+                    request.session.pop(PENDING_BOOKING_SESSION_KEY, None)
+                    history_codes = request.session.get(BOOKING_HISTORY_SESSION_KEY, [])
+                    code_str = str(booking.reservation_code)
+                    if code_str not in history_codes:
+                        history_codes.insert(0, code_str)
+                    request.session[BOOKING_HISTORY_SESSION_KEY] = history_codes
 
                     return redirect(
                         "bookings:complete",
                         code=booking.reservation_code,
                     )
-    else:
-        form = BookingForm()
 
-    return render(request, "bookings/reservation_form.html", {"form": form})
+    return render(
+        request,
+        "bookings/reservation_confirm.html",
+        {
+            "preview": preview,
+            "error_message": error_message,
+        },
+    )
 
 
 def reservation_complete(request, code):
     booking = get_object_or_404(Booking, reservation_code=code)
+    nights = max((booking.check_out - booking.check_in).days, 0)
+    total_price = nights * booking.site.price_per_night
+    is_cancelled = booking.status == getattr(Booking.Status, "CANCELLED", "CANCELLED")
 
     return render(
         request,
         "bookings/confirmation.html",
-        {"booking": booking},
+        {
+            "booking": booking,
+            "nights": nights,
+            "total_price": total_price,
+            "is_cancelled": is_cancelled,
+        },
     )
+
+
+def reservation_cancel(request, code):
+    booking = get_object_or_404(Booking, reservation_code=code)
+
+    if request.method == "POST":
+        cancelled_status = getattr(Booking.Status, "CANCELLED", "CANCELLED")
+        if booking.status != cancelled_status:
+            booking.status = cancelled_status
+            booking.save(update_fields=["status"])
+
+    return redirect("bookings:complete", code=booking.reservation_code)

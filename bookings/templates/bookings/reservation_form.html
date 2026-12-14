@@ -7,12 +7,31 @@
 
 <p class="notice">
     1区画の定員は6名、料金は1泊1,000円です。
-    予約は申し込み時点で確定します。オンライン決済はありません。
+    入力後、次の確認画面で内容をご確認のうえ予約を確定してください。オンライン決済はありません。
 </p>
 <p class="help">
     チェックアウト日は宿泊日数に含みません。
     予約済みの日程を選んだ場合は、別の区画または日程を選び直してください。
 </p>
+
+{% if booking_history %}
+    <section style="margin-bottom: 28px;">
+        <h2>予約履歴一覧（全{{ booking_history|length }}件）</h2>
+        {% for item in booking_history %}
+            <div class="summary" style="margin-bottom: 14px;">
+                <strong>予約番号：</strong>{{ item.booking.reservation_code }}<br>
+                <strong>状況：</strong>{% if item.booking.status == "CANCELLED" %}キャンセル済み{% else %}予約確定{% endif %}<br>
+                <strong>区画：</strong>{{ item.booking.site.name }}<br>
+                <strong>日程：</strong>{{ item.booking.check_in|date:"Y年n月j日" }} 〜 {{ item.booking.check_out|date:"Y年n月j日" }}（{{ item.nights }}泊）<br>
+                <strong>人数・予約者：</strong>{{ item.booking.people }}名 / {{ item.booking.name }}<br>
+                <strong>料金：</strong>{{ item.total_price }}円<br>
+                <a class="button" href="{% url 'bookings:complete' code=item.booking.reservation_code %}">
+                    詳細を確認する
+                </a>
+            </div>
+        {% endfor %}
+    </section>
+{% endif %}
 
 <form method="post">
     {% csrf_token %}
@@ -32,6 +51,6 @@
         </div>
     {% endfor %}
 
-    <button type="submit">予約を確定する</button>
+    <button type="submit">入力内容を確認する</button>
 </form>
 {% endblock %}
