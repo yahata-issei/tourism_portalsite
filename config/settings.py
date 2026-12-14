@@ -4,7 +4,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = "local-development-only-change-before-publishing"
 DEBUG = True
-ALLOWED_HOSTS = ["127.0.0.1", "localhost","10.20.3.79"]
+ALLOWED_HOSTS = ["127.0.0.1", "localhost","163.43.185.47"]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
