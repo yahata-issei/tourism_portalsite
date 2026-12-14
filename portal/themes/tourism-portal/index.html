@@ -260,6 +260,7 @@
             font-weight: 700;
             letter-spacing: 0.04em;
             text-decoration: none;
+            cursor: pointer;
             transition: transform 220ms ease, background 220ms ease, box-shadow 220ms ease, filter 220ms ease;
         }
 
@@ -566,77 +567,241 @@
             align-items: end;
             justify-content: space-between;
             gap: 24px;
+            margin: 0 auto 36px;
             text-align: left;
         }
 
         .section-heading-row .section-note {
-            max-width: 330px;
+            max-width: 340px;
             color: var(--muted);
             font-size: 0.86rem;
             font-weight: 600;
+            margin: 0;
         }
 
+        /* 場内区画マップ表示 + 強調マーカー */
+        .camp-map-box {
+            max-width: 1080px;
+            margin: 0 auto 24px;
+            padding: 20px;
+            border: 1.5px solid #b5d4c6;
+            border-radius: 18px;
+            background: var(--paper);
+            box-shadow: 0 8px 22px rgba(19, 32, 27, 0.06);
+        }
+
+        .camp-map-box__header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .camp-map-box__title {
+            margin: 0;
+            color: var(--forest);
+            font-size: 0.98rem;
+            font-weight: 700;
+        }
+
+        .camp-map-box__status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: var(--cream);
+            border: 1px solid #b5d4c6;
+            color: var(--ink);
+            font-size: 0.84rem;
+            font-weight: 700;
+        }
+
+        .camp-map-box__status strong {
+            color: #c62828;
+        }
+
+        .camp-map-stage {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            background: #ffffff;
+        }
+
+        .camp-map-box__image {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .map-pin {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 34px;
+            height: 34px;
+            padding: 0 8px;
+            border: 2.5px solid #ffffff;
+            border-radius: 999px;
+            background: rgba(21, 70, 56, 0.88);
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(19, 32, 27, 0.25);
+            cursor: pointer;
+            transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
+        }
+
+        .map-pin:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+            background: var(--river);
+        }
+
+        .map-pin.is-active {
+            z-index: 4;
+            min-width: 44px;
+            height: 44px;
+            background: #d93829;
+            border-color: #fff3c4;
+            color: #ffffff;
+            font-size: 0.88rem;
+            transform: translate(-50%, -50%) scale(1.18);
+            box-shadow: 0 0 0 6px rgba(217, 56, 41, 0.28), 0 10px 22px rgba(217, 56, 41, 0.45);
+            animation: pinPulse 1.4s ease-in-out infinite;
+        }
+
+        @keyframes pinPulse {
+            0%, 100% {
+                box-shadow: 0 0 0 5px rgba(217, 56, 41, 0.28), 0 10px 22px rgba(217, 56, 41, 0.45);
+            }
+            50% {
+                box-shadow: 0 0 0 12px rgba(217, 56, 41, 0.12), 0 12px 26px rgba(217, 56, 41, 0.55);
+            }
+        }
+
+        /* 各区画のマップ上おおよその位置（%） */
+        .map-pin--1 { left: 32%; top: 19%; }
+        .map-pin--2 { left: 32%; top: 29%; }
+        .map-pin--3 { left: 31%; top: 42%; }
+        .map-pin--4 { left: 31%; top: 53%; }
+        .map-pin--5 { left: 42%; top: 42%; }
+        .map-pin--6 { left: 42%; top: 53%; }
+        .map-pin--7 { left: 61%; top: 39%; }
+        .map-pin--8 { left: 60%; top: 49%; }
+
+        .camp-map-box__caption {
+            margin: 12px 0 0;
+            color: var(--muted);
+            font-size: 0.84rem;
+            font-weight: 600;
+        }
+
+        /* 全区画共通条件バー */
+        .plot-common-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px 24px;
+            max-width: 1080px;
+            margin: 0 auto 16px;
+            padding: 14px 22px;
+            border: 1.5px solid #b5d4c6;
+            border-radius: 14px;
+            background: var(--paper);
+            box-shadow: 0 4px 12px rgba(19, 32, 27, 0.04);
+        }
+
+        .plot-common-bar__items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .plot-common-bar__items span strong {
+            color: var(--forest);
+        }
+
+        .plot-common-bar__sub {
+            margin: 0;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        /* 区画ナンバーボタン一覧 */
         .plot-grid {
             display: grid;
             max-width: 1080px;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 16px;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 10px;
             margin: 0 auto;
         }
 
         .plot-card {
             display: flex;
-            min-height: 145px;
+            min-height: 76px;
             flex-direction: column;
+            align-items: center;
             justify-content: center;
-            padding: 20px;
-            border: 1px solid var(--line);
-            border-top: 3px solid var(--forest);
-            border-radius: 16px;
+            padding: 12px 8px;
+            border: 1.5px solid #b5d4c6;
+            border-radius: 12px;
             background: var(--paper);
-            box-shadow: 0 6px 18px rgba(19, 32, 27, 0.06);
-            transition: transform 200ms ease, box-shadow 200ms ease;
+            box-shadow: 0 4px 12px rgba(19, 32, 27, 0.05);
+            cursor: pointer;
+            font-family: inherit;
+            transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
         }
 
         .plot-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--river);
+            box-shadow: 0 8px 18px rgba(19, 32, 27, 0.09);
+        }
+
+        .plot-card.is-selected {
             transform: translateY(-3px);
-            box-shadow: 0 12px 24px rgba(19, 32, 27, 0.1);
+            border-color: #d93829;
+            background: #fff4f2;
+            box-shadow: 0 8px 20px rgba(217, 56, 41, 0.18);
         }
 
-        .plot-card:nth-child(4n + 2) {
-            border-top-color: var(--river);
-        }
-
-        .plot-card:nth-child(4n + 3) {
-            border-top-color: var(--sun);
-        }
-
-        .plot-card span {
-            color: var(--forest);
-            font-size: 0.8rem;
+        .plot-card__label {
+            font-size: 0.68rem;
             font-weight: 700;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.08em;
+            color: var(--muted);
         }
 
         .plot-card strong {
-            margin-top: 10px;
-            color: var(--ink);
-            font-size: 1.12rem;
+            margin-top: 2px;
+            color: var(--forest);
+            font-size: 1.15rem;
             font-weight: 700;
+            line-height: 1.25;
         }
 
-        .plot-card small {
-            margin-top: 2px;
-            color: var(--muted);
-            font-weight: 600;
+        .plot-card.is-selected strong {
+            color: #c62828;
         }
 
         .center-action {
-            margin-top: 38px;
+            margin-top: 32px;
             text-align: center;
         }
 
-        /* 貸出備品一覧（参考画像風のシンプル表＋枠にほんのり色） */
+        /* 貸出備品一覧（シンプル表＋枠にほんのり色） */
         .gear-section {
             background: var(--paper);
         }
@@ -874,6 +1039,10 @@
                 width: 152px;
                 height: 152px;
             }
+
+            .plot-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
         }
 
         @media (max-width: 760px) {
@@ -979,14 +1148,40 @@
                 display: block;
             }
 
+            .camp-map-box {
+                padding: 14px;
+            }
+
+            .map-pin {
+                min-width: 26px;
+                height: 26px;
+                padding: 0 5px;
+                font-size: 0.68rem;
+                border-width: 2px;
+            }
+
+            .map-pin.is-active {
+                min-width: 34px;
+                height: 34px;
+                font-size: 0.76rem;
+            }
+
+            .plot-common-bar {
+                padding: 14px 16px;
+            }
+
             .plot-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 12px;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 8px;
             }
 
             .plot-card {
-                min-height: 125px;
-                padding: 15px;
+                min-height: 66px;
+                padding: 10px 6px;
+            }
+
+            .plot-card strong {
+                font-size: 1rem;
             }
 
             .gear-table th,
@@ -1039,6 +1234,7 @@
             *::before,
             *::after {
                 transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
             }
         }
     </style>
@@ -1191,19 +1387,58 @@
                     <h2>8つの区画から選ぶ</h2>
                 </div>
                 <p class="section-note">
-                    試作用の区画情報です。空き状況は予約画面で確認してください。
+                    下のNo.1〜No.8ボタンを押すと、場内マップ上の該当位置が光ってわかります。
                 </p>
             </div>
 
-            <div class="plot-grid">
-                <article class="plot-card"><span>No.1</span><strong>6名まで</strong><small>1泊 1,000円</small></article>
-                <article class="plot-card"><span>No.2</span><strong>6名まで</strong><small>1泊 1,000円</small></article>
-                <article class="plot-card"><span>No.3</span><strong>6名まで</strong><small>1泊 1,000円</small></article>
-                <article class="plot-card"><span>No.4</span><strong>6名まで</strong><small>1泊 1,000円</small></article>
-                <article class="plot-card"><span>No.5</span><strong>6名まで</strong><small>1泊 1,000円</small></article>
-                <article class="plot-card"><span>No.6</span><strong>6名まで</strong><small>1泊 1,000円</small></article>
-                <article class="plot-card"><span>No.7</span><strong>6名まで</strong><small>1泊 1,000円</small></article>
-                <article class="plot-card"><span>No.8</span><strong>6名まで</strong><small>1泊 1,000円</small></article>
+            <div class="camp-map-box" id="camp-map-box">
+                <div class="camp-map-box__header">
+                    <h3 class="camp-map-box__title">場内マップ（No.1〜No.8・施設配置）</h3>
+                    <div class="camp-map-box__status" aria-live="polite">
+                        <span>表示中：</span>
+                        <strong id="selected-plot-name">No.1</strong>
+                        <span id="selected-plot-note">（沼川沿い・北側）</span>
+                    </div>
+                </div>
+
+                <div class="camp-map-stage">
+                    <img
+                        src="{% static 'images/campmap.png' %}"
+                        alt="御手洗の滝キャンプ場の場内マップ"
+                        class="camp-map-box__image"
+                    >
+                    <button type="button" class="map-pin map-pin--1 is-active" data-plot="1" data-note="（沼川沿い・北側）" aria-label="マップ上のNo.1">No.1</button>
+                    <button type="button" class="map-pin map-pin--2" data-plot="2" data-note="（沼川沿い・No.1の南側）" aria-label="マップ上のNo.2">No.2</button>
+                    <button type="button" class="map-pin map-pin--3" data-plot="3" data-note="（沼川沿い・中央上側）" aria-label="マップ上のNo.3">No.3</button>
+                    <button type="button" class="map-pin map-pin--4" data-plot="4" data-note="（沼川沿い・井戸水・WC側）" aria-label="マップ上のNo.4">No.4</button>
+                    <button type="button" class="map-pin map-pin--5" data-plot="5" data-note="（中央・炊飯棟寄り上側）" aria-label="マップ上のNo.5">No.5</button>
+                    <button type="button" class="map-pin map-pin--6" data-plot="6" data-note="（中央・井戸水・WC寄り）" aria-label="マップ上のNo.6">No.6</button>
+                    <button type="button" class="map-pin map-pin--7" data-plot="7" data-note="（炊飯棟の南側）" aria-label="マップ上のNo.7">No.7</button>
+                    <button type="button" class="map-pin map-pin--8" data-plot="8" data-note="（No.7の南側）" aria-label="マップ上のNo.8">No.8</button>
+                </div>
+
+                <p class="camp-map-box__caption">
+                    ※ ピン位置は目安です。実際の表示に合わせてCSSの <code>.map-pin--1</code> 〜 <code>--8</code> の <code>left</code> / <code>top</code>（%）を微調整できます。
+                </p>
+            </div>
+
+            <div class="plot-common-bar">
+                <div class="plot-common-bar__items">
+                    <span>定員：<strong>各区画 6名まで</strong></span>
+                    <span>試作料金：<strong>1区画 1泊 1,000円</strong></span>
+                </div>
+                <p class="plot-common-bar__sub">※ 全8区画共通条件（空き状況は予約画面で確認）</p>
+            </div>
+
+            <div class="plot-grid" role="group" aria-label="マップで位置を確認する区画番号">
+                <button type="button" class="plot-card is-selected" data-plot="1" data-note="（沼川沿い・北側）" aria-pressed="true"><span class="plot-card__label">PLOT</span><strong>No.1</strong></button>
+                <button type="button" class="plot-card" data-plot="2" data-note="（沼川沿い・No.1の南側）" aria-pressed="false"><span class="plot-card__label">PLOT</span><strong>No.2</strong></button>
+                <button type="button" class="plot-card" data-plot="3" data-note="（沼川沿い・中央上側）" aria-pressed="false"><span class="plot-card__label">PLOT</span><strong>No.3</strong></button>
+                <button type="button" class="plot-card" data-plot="4" data-note="（沼川沿い・井戸水・WC側）" aria-pressed="false"><span class="plot-card__label">PLOT</span><strong>No.4</strong></button>
+                <button type="button" class="plot-card" data-plot="5" data-note="（中央・炊飯棟寄り上側）" aria-pressed="false"><span class="plot-card__label">PLOT</span><strong>No.5</strong></button>
+                <button type="button" class="plot-card" data-plot="6" data-note="（中央・井戸水・WC寄り）" aria-pressed="false"><span class="plot-card__label">PLOT</span><strong>No.6</strong></button>
+                <button type="button" class="plot-card" data-plot="7" data-note="（炊飯棟の南側）" aria-pressed="false"><span class="plot-card__label">PLOT</span><strong>No.7</strong></button>
+                <button type="button" class="plot-card" data-plot="8" data-note="（No.7の南側）" aria-pressed="false"><span class="plot-card__label">PLOT</span><strong>No.8</strong></button>
             </div>
 
             <div class="center-action">
@@ -1369,6 +1604,58 @@
                 toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
             });
         }
+
+        // 区画ボタン・マップピンの連動強調
+        var plotCards = Array.prototype.slice.call(document.querySelectorAll(".plot-card[data-plot]"));
+        var mapPins = Array.prototype.slice.call(document.querySelectorAll(".map-pin[data-plot]"));
+        var statusName = document.getElementById("selected-plot-name");
+        var statusNote = document.getElementById("selected-plot-note");
+        var mapBox = document.getElementById("camp-map-box");
+
+        function selectPlot(plotNumber, noteText, scrollToMap) {
+            var target = String(plotNumber);
+
+            plotCards.forEach(function (btn) {
+                var active = btn.getAttribute("data-plot") === target;
+                btn.classList.toggle("is-selected", active);
+                btn.setAttribute("aria-pressed", active ? "true" : "false");
+            });
+
+            mapPins.forEach(function (pin) {
+                var active = pin.getAttribute("data-plot") === target;
+                pin.classList.toggle("is-active", active);
+            });
+
+            if (statusName) {
+                statusName.textContent = "No." + target;
+            }
+            if (statusNote && noteText) {
+                statusNote.textContent = noteText;
+            }
+            if (scrollToMap && mapBox) {
+                mapBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+        }
+
+        plotCards.forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                selectPlot(
+                    btn.getAttribute("data-plot"),
+                    btn.getAttribute("data-note"),
+                    true
+                );
+            });
+        });
+
+        mapPins.forEach(function (pin) {
+            pin.addEventListener("click", function () {
+                selectPlot(
+                    pin.getAttribute("data-plot"),
+                    pin.getAttribute("data-note"),
+                    false
+                );
+            });
+        });
 
         document.querySelectorAll("[data-slideshow]").forEach(function (slider) {
             var slides = Array.prototype.slice.call(slider.querySelectorAll(".camp-slideshow__img"));

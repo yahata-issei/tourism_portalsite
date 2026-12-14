@@ -22,7 +22,19 @@
     <strong>予約者：</strong>{{ booking.name }}<br>
     <strong>電話番号：</strong>{{ booking.phone }}<br>
     <strong>メールアドレス：</strong>{{ booking.email }}<br>
-    <strong>料金：</strong>{{ total_price }}円
+    <strong>区画料金（{{ nights }}泊）：</strong>{{ site_price }}円<br>
+    <strong>事前予約備品（{{ nights }}泊分）：</strong>
+    {% if selected_gear %}
+        <ul style="margin: 6px 0;">
+            {% for g in selected_gear %}
+                <li>{{ g.name }}：{{ g.quantity }}{{ g.unit }} × {{ g.nights }}泊（{{ g.subtotal }}円）</li>
+            {% endfor %}
+        </ul>
+        <strong>備品小計（{{ nights }}泊分）：</strong>{{ gear_price }}円<br>
+    {% else %}
+        なし（0円）<br>
+    {% endif %}
+    <strong>合計料金：</strong>{{ total_price }}円
 </div>
 
 <p class="notice">オンライン決済はありません。</p>
