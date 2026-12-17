@@ -2,7 +2,7 @@ from django.shortcuts import render
 
 
 def home(request):
-    return render(request, "toppage.html")
+    return render(request, "index.html")
 
 
 def access_map(request):
