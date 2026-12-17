@@ -1,26 +1,52 @@
 {% extends "bookings/base.html" %}
 
-{% block title %}予約完了 | 御手水の滝キャンプ場{% endblock %}
+{% block title %}予約詳細 | 御手水の滝キャンプ場{% endblock %}
 
 {% block content %}
-<h1>予約が確定しました</h1>
-
-<p>以下の内容で予約を受け付けました。</p>
+{% if is_cancelled %}
+    <h1>この予約はキャンセルされました</h1>
+    <p class="notice">この予約はキャンセル済みです。同日程で再度ご利用になりたい場合は、予約ページから新しくお申し込みください。</p>
+{% else %}
+    <h1>予約が確定しました</h1>
+    <p>以下の内容で予約を受け付けました。予約番号は内容の確認時に必要になるため控えておいてください。</p>
+{% endif %}
 
 <div class="summary">
     <strong>予約番号：</strong>{{ booking.reservation_code }}<br>
+    <strong>予約状況：</strong>{% if is_cancelled %}キャンセル済み{% else %}予約確定{% endif %}<br>
     <strong>区画：</strong>{{ booking.site.name }}<br>
     <strong>チェックイン：</strong>{{ booking.check_in|date:"Y年n月j日" }}<br>
     <strong>チェックアウト：</strong>{{ booking.check_out|date:"Y年n月j日" }}<br>
-    <strong>泊数：</strong>{{ booking.nights }}泊<br>
+    <strong>泊数：</strong>{{ nights }}泊<br>
     <strong>人数：</strong>{{ booking.people }}名<br>
     <strong>予約者：</strong>{{ booking.name }}<br>
     <strong>電話番号：</strong>{{ booking.phone }}<br>
     <strong>メールアドレス：</strong>{{ booking.email }}<br>
-    <strong>料金：</strong>{{ booking.total_price }}円
+    <strong>区画料金（{{ nights }}泊）：</strong>{{ site_price }}円<br>
+    <strong>事前予約備品（{{ nights }}泊分）：</strong>
+    {% if selected_gear %}
+        <ul style="margin: 6px 0;">
+            {% for g in selected_gear %}
+                <li>{{ g.name }}：{{ g.quantity }}{{ g.unit }} × {{ g.nights }}泊（{{ g.subtotal }}円）</li>
+            {% endfor %}
+        </ul>
+        <strong>備品小計（{{ nights }}泊分）：</strong>{{ gear_price }}円<br>
+    {% else %}
+        なし（0円）<br>
+    {% endif %}
+    <strong>合計料金：</strong>{{ total_price }}円
 </div>
 
 <p class="notice">オンライン決済はありません。</p>
+
+{% if not is_cancelled %}
+    <form method="post" action="{% url 'bookings:cancel' code=booking.reservation_code %}" style="display: inline;">
+        {% csrf_token %}
+        <button type="submit" onclick="return confirm('この予約をキャンセルしますか？');">
+            この予約をキャンセルする
+        </button>
+    </form>
+{% endif %}
 
 <a class="button" href="{% url 'bookings:create' %}">予約ページに戻る</a>
 {% endblock %}

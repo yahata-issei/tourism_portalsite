@@ -6,13 +6,86 @@
 <h1>キャンプ場の区画予約</h1>
 
 <p class="notice">
-    1区画の定員は6名、料金は1泊1,000円です。
-    予約は申し込み時点で確定します。オンライン決済はありません。
+    1区画の定員は6名、料金は1泊1,000円です。貸出備品は1泊あたりの料金で、宿泊日数に応じて加算されます。
+    入力後、次の確認画面で内容をご確認のうえ予約を確定してください。オンライン決済はありません。
 </p>
 <p class="help">
     チェックアウト日は宿泊日数に含みません。
     予約済みの日程を選んだ場合は、別の区画または日程を選び直してください。
 </p>
+
+{% if calendar and calendar.rows %}
+    <section style="margin-bottom: 28px;">
+        <h2>予約状況カレンダー（今日から{{ calendar.days }}日間）</h2>
+        <p class="help">
+            凡例：<strong>○</strong>＝予約可 ／ <strong>×</strong>＝予約済み（確定中）
+        </p>
+
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; min-width: 680px; font-size: 0.9rem;">
+                <thead>
+                    <tr>
+                        <th style="text-align: left; padding: 8px 10px; border-bottom: 2px solid #999; background: #f5f7f6;">
+                            区画・プラン
+                        </th>
+                        {% for d in calendar.dates %}
+                            <th style="text-align: center; padding: 8px 6px; border-bottom: 2px solid #999; background: #f5f7f6; white-space: nowrap;">
+                                {{ d|date:"n/j" }}
+                            </th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in calendar.rows %}
+                        <tr>
+                            <th scope="row" style="text-align: left; padding: 8px 10px; border-bottom: 1px solid #ddd; background: #fafafa; white-space: nowrap;">
+                                {{ row.site.name }}<br>
+                                <small>定員{{ row.site.capacity }}名 / {{ row.site.price_per_night }}円</small>
+                            </th>
+                            {% for cell in row.cells %}
+                                {% if cell.is_available %}
+                                    <td style="text-align: center; padding: 8px 6px; border-bottom: 1px solid #eee; font-weight: bold; color: #1b6b4b; background: #f2fbf6;">
+                                        ○
+                                    </td>
+                                {% else %}
+                                    <td style="text-align: center; padding: 8px 6px; border-bottom: 1px solid #eee; font-weight: bold; color: #b33939; background: #fdf2f2;">
+                                        ×
+                                    </td>
+                                {% endif %}
+                            {% endfor %}
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+{% endif %}
+
+{% if booking_history %}
+    <section style="margin-bottom: 28px;">
+        <h2>あなたの予約履歴（全{{ booking_history|length }}件）</h2>
+        {% for item in booking_history %}
+            <div class="summary" style="margin-bottom: 14px;">
+                <strong>予約番号：</strong>{{ item.booking.reservation_code }}<br>
+                <strong>状況：</strong>{% if item.booking.status == "CANCELLED" %}キャンセル済み{% else %}予約確定{% endif %}<br>
+                <strong>区画：</strong>{{ item.booking.site.name }}<br>
+                <strong>日程：</strong>{{ item.booking.check_in|date:"Y年n月j日" }} 〜 {{ item.booking.check_out|date:"Y年n月j日" }}（{{ item.nights }}泊）<br>
+                <strong>人数・予約者：</strong>{{ item.booking.people }}名 / {{ item.booking.name }}<br>
+                {% if item.selected_gear %}
+                    <strong>事前予約備品（{{ item.nights }}泊分）：</strong>
+                    {% for g in item.selected_gear %}
+                        {{ g.name }}×{{ g.quantity }}{% if not forloop.last %}、{% endif %}
+                    {% endfor %}
+                    （備品計 {{ item.gear_price }}円）<br>
+                {% endif %}
+                <strong>合計料金：</strong>{{ item.total_price }}円<br>
+                <a class="button" href="{% url 'bookings:complete' code=item.booking.reservation_code %}">
+                    詳細を確認する
+                </a>
+            </div>
+        {% endfor %}
+    </section>
+{% endif %}
 
 <form method="post">
     {% csrf_token %}
@@ -21,17 +94,100 @@
         {{ form.non_field_errors }}
     {% endif %}
 
-    {% for field in form %}
-        <div>
-            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
-            {{ field }}
-            {% if field.help_text %}
-                <p class="help">{{ field.help_text }}</p>
-            {% endif %}
-            {{ field.errors }}
-        </div>
-    {% endfor %}
+    <div>
+        <label for="{{ form.site.id_for_label }}">{{ form.site.label }}</label>
+        {{ form.site }}
+        {{ form.site.errors }}
+    </div>
 
-    <button type="submit">予約を確定する</button>
+    <div>
+        <label for="{{ form.check_in.id_for_label }}">{{ form.check_in.label }}</label>
+        {{ form.check_in }}
+        {{ form.check_in.errors }}
+    </div>
+
+    <div>
+        <label for="{{ form.check_out.id_for_label }}">{{ form.check_out.label }}</label>
+        {{ form.check_out }}
+        {{ form.check_out.errors }}
+    </div>
+
+    <div>
+        <label for="{{ form.people.id_for_label }}">{{ form.people.label }}</label>
+        {{ form.people }}
+        {% if form.people.help_text %}
+            <p class="help">{{ form.people.help_text }}</p>
+        {% endif %}
+        {{ form.people.errors }}
+    </div>
+
+    <div>
+        <label for="{{ form.name.id_for_label }}">{{ form.name.label }}</label>
+        {{ form.name }}
+        {{ form.name.errors }}
+    </div>
+
+    <div>
+        <label for="{{ form.phone.id_for_label }}">{{ form.phone.label }}</label>
+        {{ form.phone }}
+        {% if form.phone.help_text %}
+            <p class="help">{{ form.phone.help_text }}</p>
+        {% endif %}
+        {{ form.phone.errors }}
+    </div>
+
+    <div>
+        <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+        {{ form.email }}
+        {{ form.email.errors }}
+    </div>
+
+    <fieldset style="margin: 20px 0; padding: 16px; border: 1px solid #ccc; border-radius: 8px;">
+        <legend><strong>事前予約する貸出備品（1泊あたりの単価・必要なものだけ数量を入力）</strong></legend>
+
+        <div>
+            <label for="{{ form.gear_tent.id_for_label }}">{{ form.gear_tent.label }}</label>
+            {{ form.gear_tent }}
+            {{ form.gear_tent.errors }}
+        </div>
+
+        <div>
+            <label for="{{ form.gear_tarp.id_for_label }}">{{ form.gear_tarp.label }}</label>
+            {{ form.gear_tarp }}
+            {{ form.gear_tarp.errors }}
+        </div>
+
+        <div>
+            <label for="{{ form.gear_firewood.id_for_label }}">{{ form.gear_firewood.label }}</label>
+            {{ form.gear_firewood }}
+            {{ form.gear_firewood.errors }}
+        </div>
+
+        <div>
+            <label for="{{ form.gear_table.id_for_label }}">{{ form.gear_table.label }}</label>
+            {{ form.gear_table }}
+            {{ form.gear_table.errors }}
+        </div>
+
+        <div>
+            <label for="{{ form.gear_chair.id_for_label }}">{{ form.gear_chair.label }}</label>
+            {{ form.gear_chair }}
+            {{ form.gear_chair.errors }}
+        </div>
+
+        <div>
+            <label for="{{ form.gear_power_station.id_for_label }}">{{ form.gear_power_station.label }}</label>
+            {{ form.gear_power_station }}
+            {{ form.gear_power_station.errors }}
+        </div>
+
+        <div>
+            <label for="{{ form.gear_lantern.id_for_label }}">{{ form.gear_lantern.label }}</label>
+            {{ form.gear_lantern }}
+            {{ form.gear_lantern.errors }}
+        </div>
+    </fieldset>
+
+    <button type="submit">入力内容を確認する</button>
 </form>
 {% endblock %}

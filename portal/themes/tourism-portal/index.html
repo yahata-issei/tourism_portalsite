@@ -1,0 +1,1715 @@
+{% load static %}
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+        name="description"
+        content="御手洗の滝キャンプ場と、鳥栖の自然を紹介する個人制作の試作サイトです。"
+    >
+    <title>御手洗の滝キャンプ場 | 森と滝のキャンプ</title>
+    <style>
+        :root {
+            --forest: #154638;
+            --forest-light: #227358;
+            --river: #21738f;
+            --sky-soft: #e3f4fa;
+            --sky-mid: #c5e7f5;
+            --sky-ink: #113b4d;
+            --sun: #e5ae2d;
+            --sun-soft: #fff0b8;
+            --cream: #f2f8f5;
+            --paper: #ffffff;
+            --ink: #13201b;
+            --muted: #3b4f46;
+            --line: #cfe0d7;
+            --accent: #e5ae2d;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+            font-weight: 500;
+            line-height: 1.75;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .prototype-banner {
+            padding: 8px 18px;
+            background: #fff0b8;
+            color: #382a07;
+            text-align: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .site-header {
+            position: sticky;
+            z-index: 20;
+            top: 0;
+            display: flex;
+            min-height: 76px;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px clamp(18px, 4vw, 56px);
+            background: rgba(255, 255, 255, 0.97);
+            border-bottom: 1px solid rgba(19, 32, 27, 0.12);
+            backdrop-filter: blur(12px);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            color: var(--ink);
+            text-decoration: none;
+        }
+
+        .brand strong,
+        .brand small {
+            display: block;
+        }
+
+        .brand strong {
+            color: var(--ink);
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+
+        .brand small {
+            color: var(--muted);
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            border-radius: 50%;
+            border: 2px solid var(--forest);
+            background: var(--paper);
+            color: var(--forest);
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .site-nav {
+            display: flex;
+            align-items: center;
+            gap: clamp(14px, 2.2vw, 28px);
+        }
+
+        .site-nav a {
+            color: var(--ink);
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: color 180ms ease;
+        }
+
+        .site-nav a:hover,
+        .inline-link:hover {
+            color: var(--river);
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .site-nav .nav-booking {
+            padding: 10px 22px;
+            border: 1.5px solid #7abbd6;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #e3f4fa 0%, #c6e8f6 100%);
+            color: var(--sky-ink);
+            font-weight: 700;
+            box-shadow: 0 6px 16px rgba(33, 115, 143, 0.15);
+            transition: transform 200ms ease, background 200ms ease, color 200ms ease, box-shadow 200ms ease;
+        }
+
+        .site-nav .nav-booking:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, #d1ecf7 0%, #b1dff2 100%);
+            border-color: #5ea6c4;
+            color: #0b2936;
+            box-shadow: 0 9px 20px rgba(33, 115, 143, 0.22);
+            text-decoration: none;
+        }
+
+        .nav-toggle {
+            display: none;
+        }
+
+        .hero {
+            position: relative;
+            display: flex;
+            min-height: 620px;
+            align-items: center;
+            overflow: hidden;
+            margin: 0 clamp(16px, 3vw, 48px);
+            padding: 56px clamp(28px, 5vw, 72px);
+            border-radius: 24px;
+            background:
+                radial-gradient(circle at 76% 22%, rgba(255, 240, 170, 0.34), transparent 30%),
+                linear-gradient(120deg, rgba(235, 248, 242, 0.25) 0%, rgba(168, 218, 226, 0.22) 100%),
+                linear-gradient(115deg, #2b8262 0%, #3da182 48%, #4ab0cc 100%);
+            color: var(--ink);
+            box-shadow: 0 18px 42px rgba(19, 32, 27, 0.14);
+        }
+
+        .hero::before,
+        .hero::after {
+            position: absolute;
+            right: 8%;
+            bottom: -48%;
+            width: min(64vw, 720px);
+            aspect-ratio: 1;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 50%;
+            content: "";
+            pointer-events: none;
+        }
+
+        .hero::after {
+            right: 22%;
+            bottom: -62%;
+            width: min(46vw, 520px);
+            border-color: rgba(255, 240, 184, 0.35);
+            pointer-events: none;
+        }
+
+        .hero-shade {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0.97) 0%,
+                rgba(247, 252, 250, 0.9) 42%,
+                rgba(240, 249, 250, 0.44) 74%,
+                rgba(232, 246, 248, 0.28) 100%
+            );
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 520px;
+        }
+
+        .eyebrow {
+            margin: 0 0 10px;
+            color: var(--forest);
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+        }
+
+        .hero .eyebrow {
+            color: var(--river);
+        }
+
+        .hero h1 {
+            margin: 0;
+            color: var(--ink);
+            font-size: clamp(2.4rem, 5vw, 4.2rem);
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            line-height: 1.2;
+        }
+
+        .hero-copy {
+            max-width: 440px;
+            margin: 18px 0 26px;
+            color: var(--muted);
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .button {
+            display: inline-flex;
+            min-height: 50px;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 30px;
+            border: 1.5px solid transparent;
+            border-radius: 999px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 220ms ease, background 220ms ease, box-shadow 220ms ease, filter 220ms ease;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+        }
+
+        .hero .button-light,
+        .button-light {
+            min-width: 240px;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #e5f5fb 0%, #c4e7f6 100%);
+            color: var(--sky-ink);
+            border-color: #7abbd6;
+            box-shadow: 0 8px 20px rgba(33, 115, 143, 0.16);
+        }
+
+        .hero .button-light:hover,
+        .button-light:hover {
+            background: linear-gradient(135deg, #d1ecf7 0%, #b1dff2 100%);
+            border-color: #5ea6c4;
+            color: #0b2936;
+            box-shadow: 0 12px 24px rgba(33, 115, 143, 0.24);
+        }
+
+        .button-dark {
+            background: linear-gradient(135deg, #e5f5fb 0%, #c4e7f6 100%);
+            color: var(--sky-ink);
+            border-color: #7abbd6;
+            box-shadow: 0 8px 20px rgba(33, 115, 143, 0.16);
+        }
+
+        .button-dark:hover {
+            background: linear-gradient(135deg, #d1ecf7 0%, #b1dff2 100%);
+            border-color: #5ea6c4;
+            color: #0b2936;
+            box-shadow: 0 12px 24px rgba(33, 115, 143, 0.24);
+        }
+
+        .hero-caption {
+            margin-top: 26px;
+            color: var(--muted);
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .hero-stamp {
+            position: absolute;
+            left: clamp(28px, 5vw, 72px);
+            bottom: 24px;
+            z-index: 1;
+            display: flex;
+            gap: 10px;
+            color: var(--muted);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            writing-mode: horizontal-tb;
+        }
+
+        .quick-facts {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            position: relative;
+            z-index: 5;
+        }
+
+        @media (min-width: 961px) {
+            .hero {
+                padding-right: 260px;
+            }
+
+            .quick-facts {
+                width: 166px;
+                height: 620px;
+                margin-top: -620px;
+                margin-left: auto;
+                margin-right: calc(clamp(16px, 3vw, 48px) + 36px);
+                pointer-events: none;
+            }
+
+            .quick-facts > div {
+                pointer-events: auto;
+            }
+        }
+
+        .quick-facts > div {
+            display: flex;
+            width: 164px;
+            height: 164px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            border-radius: 50%;
+            background: rgba(34, 48, 42, 0.95);
+            border: 3px solid var(--forest-light);
+            box-shadow: 0 12px 26px rgba(19, 32, 27, 0.22);
+            color: #ffffff;
+            text-align: center;
+            backdrop-filter: blur(6px);
+            transition: transform 220ms ease, box-shadow 220ms ease;
+        }
+
+        .quick-facts > div:hover {
+            transform: translateX(-4px);
+            box-shadow: 0 16px 32px rgba(19, 32, 27, 0.28);
+        }
+
+        .quick-facts > div:nth-child(2) {
+            border-color: var(--river);
+        }
+
+        .quick-facts > div:nth-child(3) {
+            border-color: var(--sun);
+        }
+
+        .fact-label,
+        .quick-facts strong {
+            display: block;
+        }
+
+        .fact-label {
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            line-height: 1.45;
+        }
+
+        .quick-facts > div:nth-child(1) .fact-label {
+            color: #c8f5e2;
+        }
+
+        .quick-facts > div:nth-child(2) .fact-label {
+            color: #ccf2ff;
+        }
+
+        .quick-facts > div:nth-child(3) .fact-label {
+            color: #fff3c4;
+        }
+
+        .quick-facts strong {
+            margin-top: 6px;
+            color: #ffffff;
+            font-size: 0.96rem;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .section {
+            padding: 104px clamp(24px, 8vw, 120px);
+        }
+
+        .section-heading {
+            max-width: 680px;
+            margin: 0 auto 44px;
+            text-align: center;
+        }
+
+        .section-heading .eyebrow {
+            color: var(--river);
+        }
+
+        .section-heading h2,
+        .access-content h2 {
+            margin: 0;
+            color: var(--ink);
+            font-size: clamp(1.9rem, 3.8vw, 2.9rem);
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            line-height: 1.35;
+        }
+
+        .intro-grid {
+            display: grid;
+            max-width: 1080px;
+            grid-template-columns: 1fr 0.9fr;
+            align-items: center;
+            gap: clamp(30px, 7vw, 90px);
+            margin: 0 auto;
+        }
+
+        .camp-slideshow {
+            width: 100%;
+        }
+
+        .camp-slideshow__stage {
+            position: relative;
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            border-radius: 22px;
+            background: var(--sky-soft);
+            border: 1px solid var(--line);
+            box-shadow: 0 14px 30px rgba(34, 70, 56, 0.16);
+        }
+
+        .camp-slideshow__img {
+            display: none !important;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .camp-slideshow__img.is-active {
+            display: block !important;
+        }
+
+        .camp-slideshow__btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 3;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            padding: 0;
+            margin: 0;
+            border: 1.5px solid rgba(33, 115, 143, 0.45);
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.96);
+            color: var(--sky-ink);
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(19, 32, 27, 0.18);
+            transition: transform 180ms ease, background 180ms ease, color 180ms ease;
+        }
+
+        .camp-slideshow__btn:hover {
+            transform: translateY(-50%) scale(1.06);
+            background: #e3f4fa;
+            color: var(--forest);
+        }
+
+        .camp-slideshow__btn--prev {
+            left: 12px;
+        }
+
+        .camp-slideshow__btn--next {
+            right: 12px;
+        }
+
+        .camp-slideshow__dots {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .camp-slideshow__dot {
+            width: 10px;
+            height: 10px;
+            padding: 0;
+            margin: 0;
+            border: 0;
+            border-radius: 999px;
+            background: #b7d1c5;
+            cursor: pointer;
+            transition: width 200ms ease, background 200ms ease;
+        }
+
+        .camp-slideshow__dot.is-active {
+            width: 24px;
+            background: var(--forest);
+        }
+
+        .camp-slideshow__caption {
+            margin: 10px 0 0;
+            color: var(--muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .intro-copy p,
+        .access-content > p:not(.eyebrow) {
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .inline-link {
+            display: inline-block;
+            margin-top: 8px;
+            color: var(--forest);
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .plots-section {
+            background: var(--cream);
+        }
+
+        .section-heading-row {
+            display: flex;
+            max-width: 1080px;
+            align-items: end;
+            justify-content: space-between;
+            gap: 24px;
+            margin: 0 auto 36px;
+            text-align: left;
+        }
+
+        .section-heading-row .section-note {
+            max-width: 340px;
+            color: var(--muted);
+            font-size: 0.86rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        /* 場内区画マップ表示 + 強調マーカー */
+        .camp-map-box {
+            max-width: 1080px;
+            margin: 0 auto 24px;
+            padding: 20px;
+            border: 1.5px solid #b5d4c6;
+            border-radius: 18px;
+            background: var(--paper);
+            box-shadow: 0 8px 22px rgba(19, 32, 27, 0.06);
+        }
+
+        .camp-map-box__header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .camp-map-box__title {
+            margin: 0;
+            color: var(--forest);
+            font-size: 0.98rem;
+            font-weight: 700;
+        }
+
+        .camp-map-box__status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: var(--cream);
+            border: 1px solid #b5d4c6;
+            color: var(--ink);
+            font-size: 0.84rem;
+            font-weight: 700;
+        }
+
+        .camp-map-box__status strong {
+            color: #c62828;
+        }
+
+        .camp-map-stage {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            background: #ffffff;
+        }
+
+        .camp-map-box__image {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .map-pin {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 34px;
+            height: 34px;
+            padding: 0 8px;
+            border: 2.5px solid #ffffff;
+            border-radius: 999px;
+            background: rgba(21, 70, 56, 0.88);
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(19, 32, 27, 0.25);
+            cursor: pointer;
+            transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
+        }
+
+        .map-pin:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+            background: var(--river);
+        }
+
+        .map-pin.is-active {
+            z-index: 4;
+            min-width: 44px;
+            height: 44px;
+            background: #d93829;
+            border-color: #fff3c4;
+            color: #ffffff;
+            font-size: 0.88rem;
+            transform: translate(-50%, -50%) scale(1.18);
+            box-shadow: 0 0 0 6px rgba(217, 56, 41, 0.28), 0 10px 22px rgba(217, 56, 41, 0.45);
+            animation: pinPulse 1.4s ease-in-out infinite;
+        }
+
+        @keyframes pinPulse {
+            0%, 100% {
+                box-shadow: 0 0 0 5px rgba(217, 56, 41, 0.28), 0 10px 22px rgba(217, 56, 41, 0.45);
+            }
+            50% {
+                box-shadow: 0 0 0 12px rgba(217, 56, 41, 0.12), 0 12px 26px rgba(217, 56, 41, 0.55);
+            }
+        }
+
+        /* 各区画のマップ上おおよその位置（%） */
+        .map-pin--1 { left: 32%; top: 19%; }
+        .map-pin--2 { left: 32%; top: 29%; }
+        .map-pin--3 { left: 31%; top: 42%; }
+        .map-pin--4 { left: 31%; top: 53%; }
+        .map-pin--5 { left: 42%; top: 42%; }
+        .map-pin--6 { left: 42%; top: 53%; }
+        .map-pin--7 { left: 61%; top: 39%; }
+        .map-pin--8 { left: 60%; top: 49%; }
+
+        .camp-map-box__caption {
+            margin: 12px 0 0;
+            color: var(--muted);
+            font-size: 0.84rem;
+            font-weight: 600;
+        }
+
+        /* 全区画共通条件バー */
+        .plot-common-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px 24px;
+            max-width: 1080px;
+            margin: 0 auto 16px;
+            padding: 14px 22px;
+            border: 1.5px solid #b5d4c6;
+            border-radius: 14px;
+            background: var(--paper);
+            box-shadow: 0 4px 12px rgba(19, 32, 27, 0.04);
+        }
+
+        .plot-common-bar__items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .plot-common-bar__items span strong {
+            color: var(--forest);
+        }
+
+        .plot-common-bar__sub {
+            margin: 0;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        /* 区画ナンバーボタン一覧 */
+        .plot-grid {
+            display: grid;
+            max-width: 1080px;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 10px;
+            margin: 0 auto;
+        }
+
+        .plot-card {
+            display: flex;
+            min-height: 76px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 8px;
+            border: 1.5px solid #b5d4c6;
+            border-radius: 12px;
+            background: var(--paper);
+            box-shadow: 0 4px 12px rgba(19, 32, 27, 0.05);
+            cursor: pointer;
+            font-family: inherit;
+            transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+        }
+
+        .plot-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--river);
+            box-shadow: 0 8px 18px rgba(19, 32, 27, 0.09);
+        }
+
+        .plot-card.is-selected {
+            transform: translateY(-3px);
+            border-color: #d93829;
+            background: #fff4f2;
+            box-shadow: 0 8px 20px rgba(217, 56, 41, 0.18);
+        }
+
+        .plot-card__label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+        }
+
+        .plot-card strong {
+            margin-top: 2px;
+            color: var(--forest);
+            font-size: 1.15rem;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        .plot-card.is-selected strong {
+            color: #c62828;
+        }
+
+        .center-action {
+            margin-top: 32px;
+            text-align: center;
+        }
+
+        /* 貸出備品一覧（シンプル表＋枠にほんのり色） */
+        .gear-section {
+            background: var(--paper);
+        }
+
+        .gear-table-wrap {
+            max-width: 1080px;
+            margin: 0 auto;
+            overflow-x: auto;
+            border: 1.5px solid #b5d4c6;
+            border-radius: 12px;
+            background: #ffffff;
+            box-shadow: 0 6px 18px rgba(34, 115, 88, 0.06);
+        }
+
+        .gear-table {
+            width: 100%;
+            min-width: 560px;
+            border-collapse: collapse;
+            background: #ffffff;
+        }
+
+        .gear-table tr {
+            border-bottom: 1px solid #d4e6de;
+            transition: background 150ms ease;
+        }
+
+        .gear-table tr:nth-child(even) {
+            background: #f9fcfa;
+        }
+
+        .gear-table tr:nth-child(odd) {
+            background: #ffffff;
+        }
+
+        .gear-table tr:last-child {
+            border-bottom: none;
+        }
+
+        .gear-table tr:hover {
+            background: #eef7f3;
+        }
+
+        .gear-table th,
+        .gear-table td {
+            padding: 18px 22px;
+            vertical-align: middle;
+        }
+
+        .gear-table__name {
+            width: 22%;
+            color: var(--ink);
+            font-size: 0.96rem;
+            font-weight: 700;
+            text-align: left;
+            border-right: 1px solid #dcebe4;
+        }
+
+        .gear-table__desc {
+            width: 54%;
+            color: #4f635a;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-align: left;
+            border-right: 1px solid #dcebe4;
+        }
+
+        .gear-table__price {
+            width: 24%;
+            color: var(--ink);
+            font-size: 0.96rem;
+            font-weight: 700;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .section-lead {
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .spot-grid {
+            display: grid;
+            max-width: 930px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            margin: auto;
+        }
+
+        .spot-card {
+            position: relative;
+            min-height: 270px;
+            padding: 32px;
+            overflow: hidden;
+            border-radius: 20px;
+            background: linear-gradient(145deg, #227358 0%, #419e7c 100%);
+            color: #ffffff;
+            box-shadow: 0 12px 26px rgba(34, 115, 88, 0.18);
+        }
+
+        .spot-card-blue {
+            background: linear-gradient(145deg, #21738f 0%, #44a3c2 100%);
+            box-shadow: 0 12px 26px rgba(33, 115, 143, 0.18);
+        }
+
+        .spot-card .eyebrow {
+            color: #fff3c4;
+        }
+
+        .spot-card h3 {
+            margin: 0 0 12px;
+            color: #ffffff;
+            font-size: 1.65rem;
+            font-weight: 700;
+        }
+
+        .spot-card p:not(.eyebrow) {
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .spot-card .inline-link {
+            color: #fff3c4;
+        }
+
+        .spot-number {
+            position: absolute;
+            top: 18px;
+            right: 22px;
+            color: rgba(255, 243, 196, 0.62);
+            font-size: 2.3rem;
+            font-weight: 700;
+        }
+
+        .access-section {
+            position: relative;
+            display: flex;
+            min-height: 380px;
+            align-items: center;
+            overflow: hidden;
+            margin: 0 clamp(12px, 3vw, 48px);
+            padding: 75px clamp(24px, 9vw, 120px);
+            border-radius: 24px;
+            background: linear-gradient(125deg, #eef8f2 0%, #e6f4f9 100%);
+            border: 1px solid var(--line);
+        }
+
+        .access-content {
+            position: relative;
+            z-index: 1;
+            max-width: 560px;
+        }
+
+        .access-content h2 {
+            margin-bottom: 18px;
+        }
+
+        .access-content .eyebrow {
+            color: var(--river);
+        }
+
+        .address {
+            color: var(--forest) !important;
+            font-weight: 700;
+        }
+
+        .access-decoration {
+            position: absolute;
+            right: 4%;
+            bottom: -30%;
+            display: grid;
+            width: min(42vw, 460px);
+            aspect-ratio: 1;
+            place-items: center;
+            border: 1.5px solid rgba(33, 115, 143, 0.28);
+            border-radius: 50%;
+            color: rgba(21, 70, 56, 0.55);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.3em;
+        }
+
+        .access-decoration span:last-child {
+            position: absolute;
+            transform: translateY(28px);
+        }
+
+        .site-footer {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 28px;
+            margin-top: 48px;
+            padding: 32px clamp(24px, 6vw, 88px);
+            background: #f2f8f5;
+            color: var(--muted);
+            border-top: 1px solid var(--line);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .brand-footer {
+            color: var(--ink);
+        }
+
+        .brand-footer small {
+            color: var(--river);
+            font-weight: 700;
+        }
+
+        .site-footer p {
+            max-width: 570px;
+            margin: 0;
+        }
+
+        .mobile-booking {
+            display: none;
+        }
+
+        @media (max-width: 960px) {
+            .hero {
+                margin: 0 12px;
+                min-height: 520px;
+                padding: 48px 24px 64px;
+            }
+
+            .quick-facts {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 14px;
+                margin: 20px auto 0;
+                padding: 0 16px;
+            }
+
+            .quick-facts > div {
+                width: 152px;
+                height: 152px;
+            }
+
+            .plot-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 760px) {
+            .site-header {
+                min-height: 68px;
+                padding: 10px 18px;
+            }
+
+            .nav-toggle {
+                display: block;
+                padding: 9px 14px;
+                border: 1px solid var(--line);
+                border-radius: 999px;
+                background: var(--paper);
+                color: var(--ink);
+                font-weight: 700;
+            }
+
+            .site-nav {
+                position: absolute;
+                top: 68px;
+                right: 0;
+                left: 0;
+                display: none;
+                align-items: stretch;
+                flex-direction: column;
+                gap: 0;
+                padding: 10px 18px 18px;
+                background: var(--paper);
+                border-bottom: 1px solid var(--line);
+            }
+
+            .site-nav.is-open {
+                display: flex;
+            }
+
+            .site-nav a {
+                padding: 12px 4px;
+            }
+
+            .site-nav .nav-booking {
+                margin-top: 8px;
+                padding: 12px 18px;
+                text-align: center;
+            }
+
+            .hero {
+                margin: 0 12px;
+                min-height: 500px;
+                padding: 44px 22px 64px;
+            }
+
+            .hero-shade {
+                background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.82) 65%, rgba(255, 255, 255, 0.38) 100%);
+            }
+
+            .hero .button-light {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .hero-stamp {
+                left: 22px;
+                bottom: 20px;
+            }
+
+            .quick-facts {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 12px;
+                margin-top: 18px;
+                padding: 0 16px;
+            }
+
+            .quick-facts > div {
+                width: 100%;
+                height: auto;
+                border-radius: 999px;
+                padding: 16px 22px;
+            }
+
+            .fact-label,
+            .quick-facts strong {
+                margin-top: 2px;
+            }
+
+            .section {
+                padding: 76px 20px;
+            }
+
+            .intro-grid,
+            .spot-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .camp-slideshow__btn {
+                width: 36px;
+                height: 36px;
+                font-size: 1.3rem;
+            }
+
+            .section-heading-row {
+                display: block;
+            }
+
+            .camp-map-box {
+                padding: 14px;
+            }
+
+            .map-pin {
+                min-width: 26px;
+                height: 26px;
+                padding: 0 5px;
+                font-size: 0.68rem;
+                border-width: 2px;
+            }
+
+            .map-pin.is-active {
+                min-width: 34px;
+                height: 34px;
+                font-size: 0.76rem;
+            }
+
+            .plot-common-bar {
+                padding: 14px 16px;
+            }
+
+            .plot-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 8px;
+            }
+
+            .plot-card {
+                min-height: 66px;
+                padding: 10px 6px;
+            }
+
+            .plot-card strong {
+                font-size: 1rem;
+            }
+
+            .gear-table th,
+            .gear-table td {
+                padding: 14px 14px;
+            }
+
+            .access-section {
+                margin: 0 12px;
+                min-height: 360px;
+                padding: 56px 22px 80px;
+            }
+
+            .access-decoration {
+                right: -18%;
+                width: 65vw;
+            }
+
+            .site-footer {
+                grid-template-columns: 1fr;
+                gap: 18px;
+                padding: 28px 22px 84px;
+            }
+
+            .mobile-booking {
+                position: fixed;
+                z-index: 20;
+                right: 16px;
+                bottom: 16px;
+                left: 16px;
+                display: block;
+                padding: 14px 20px;
+                border: 1.5px solid #7abbd6;
+                border-radius: 999px;
+                background: linear-gradient(135deg, #e5f5fb 0%, #c4e7f6 100%);
+                color: var(--sky-ink);
+                box-shadow: 0 8px 24px rgba(33, 115, 143, 0.2);
+                font-weight: 700;
+                text-align: center;
+                text-decoration: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="prototype-banner">
+        個人制作の試作サイトです。実際の施設公式サイトではなく、実際の予約は受け付けていません。
+        予約フォームにはテスト用の情報を入力してください。
+    </div>
+
+    <header class="site-header">
+        <a class="brand" href="#top" aria-label="トップへ">
+            <span class="brand-mark">森</span>
+            <span>
+                <strong>御手洗の滝</strong>
+                <small>FOREST CAMP</small>
+            </span>
+        </a>
+
+        <button
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="site-nav"
+        >
+            メニュー
+        </button>
+
+        <nav class="site-nav" id="site-nav">
+            <a href="#camp">キャンプ場</a>
+            <a href="#plots">区画・料金</a>
+            <a href="#gear">貸出備品</a>
+            <a href="#spots">周辺観光</a>
+            <a href="#access">アクセス</a>
+            <a class="nav-booking" href="/booking/">区画を予約する</a>
+        </nav>
+    </header>
+
+    <main id="top">
+        <section class="hero">
+            <div class="hero-shade"></div>
+            <div class="hero-content">
+                <p class="eyebrow">SAGA · TOSU · FOREST CAMP</p>
+                <h1>滝のそばで、<br>森と過ごす。</h1>
+                <p class="hero-copy">
+                    水の音と木々の緑に包まれる、キャンプの時間。
+                    区画を選んで、滞在の予定を立ててみましょう。
+                </p>
+                <div class="hero-actions">
+                    <a class="button button-light" href="/booking/">区画を予約する</a>
+                </div>
+                <p class="hero-caption">※ 個人制作の試作イメージです</p>
+            </div>
+            <div class="hero-stamp" aria-hidden="true">
+                <span>森</span>
+                <span>滝</span>
+                <span>鳥栖</span>
+            </div>
+        </section>
+
+        <section class="quick-facts" aria-label="試作上の施設情報">
+            <div>
+                <span class="fact-label">区画</span>
+                <strong>全8区画</strong>
+            </div>
+            <div>
+                <span class="fact-label">定員</span>
+                <strong>1区画 6名まで</strong>
+            </div>
+            <div>
+                <span class="fact-label">試作料金</span>
+                <strong>1区画 1泊 1,000円</strong>
+            </div>
+        </section>
+
+        <section class="section intro-section" id="camp">
+            <div class="section-heading">
+                <p class="eyebrow">ABOUT THE CAMP</p>
+                <h2>森と水辺のキャンプ場</h2>
+            </div>
+            <div class="intro-grid">
+                <div class="camp-slideshow" data-slideshow aria-label="森と水辺のキャンプ場の写真スライドショー">
+                    <div class="camp-slideshow__stage">
+                        <img
+                            src="{% static 'images/camp-1.jpg' %}"
+                            alt="森に囲まれたキャンプサイトの様子"
+                            class="camp-slideshow__img is-active"
+                        >
+                        <img
+                            src="{% static 'images/camp-2.jpg' %}"
+                            alt="清流と水辺の景色"
+                            class="camp-slideshow__img"
+                        >
+                        <img
+                            src="{% static 'images/camp-3.jpg' %}"
+                            alt="木漏れ日が差し込む森の散策路"
+                            class="camp-slideshow__img"
+                        >
+
+                        <button
+                            type="button"
+                            class="camp-slideshow__btn camp-slideshow__btn--prev"
+                            aria-label="前の写真を見る"
+                        >
+                            &lsaquo;
+                        </button>
+                        <button
+                            type="button"
+                            class="camp-slideshow__btn camp-slideshow__btn--next"
+                            aria-label="次の写真を見る"
+                        >
+                            &rsaquo;
+                        </button>
+                    </div>
+
+                    <div class="camp-slideshow__dots" role="tablist" aria-label="現在のスライド位置">
+                        <button type="button" class="camp-slideshow__dot is-active" aria-label="1枚目の写真" aria-selected="true"></button>
+                        <button type="button" class="camp-slideshow__dot" aria-label="2枚目の写真" aria-selected="false"></button>
+                        <button type="button" class="camp-slideshow__dot" aria-label="3枚目の写真" aria-selected="false"></button>
+                    </div>
+
+                    <p class="camp-slideshow__caption" data-caption>森に囲まれたキャンプサイトの様子</p>
+                </div>
+
+                <div class="intro-copy">
+                    <p>
+                        御手洗の滝キャンプ場は、佐賀県鳥栖市の自然を楽しむための
+                        キャンプ場として紹介されています。
+                    </p>
+                    <p>
+                        この試作ページでは、区画選びから予約までの流れを体験できます。
+                        営業期間や利用ルールなど、実際の施設情報は公開前に公式情報を確認してください。
+                    </p>
+                    <a
+                        class="inline-link"
+                        href="https://www.city.tosu.lg.jp/soshiki/18/2390.html"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        鳥栖市の案内を見る ↗
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section plots-section" id="plots">
+            <div class="section-heading section-heading-row">
+                <div>
+                    <p class="eyebrow">CHOOSE YOUR PLOT</p>
+                    <h2>8つの区画から選ぶ</h2>
+                </div>
+                <p class="section-note">
+                    下のNo.1〜No.8ボタンを押すと、場内マップ上の該当位置が光ってわかります。
+                </p>
+            </div>
+
+            <div class="camp-map-box" id="camp-map-box">
+                <div class="camp-map-box__header">
+                    <h3 class="camp-map-box__title">場内マップ（No.1〜No.8・施設配置）</h3>
+                    <div class="camp-map-box__status" aria-live="polite">
+                        <span>表示中：</span>
+                        <strong id="selected-plot-name">No.1</strong>
+                        <span id="selected-plot-note">（沼川沿い・北側）</span>
+                    </div>
+                </div>
+
+                <div class="camp-map-stage">
+                    <img
+                        src="{% static 'images/campmap.png' %}"
+                        alt="御手洗の滝キャンプ場の場内マップ"
+                        class="camp-map-box__image"
+                    >
+                    <button type="button" class="map-pin map-pin--1 is-active" data-plot="1" data-note="（沼川沿い・北側）" aria-label="マップ上のNo.1">No.1</button>
+                    <button type="button" class="map-pin map-pin--2" data-plot="2" data-note="（沼川沿い・No.1の南側）" aria-label="マップ上のNo.2">No.2</button>
+                    <button type="button" class="map-pin map-pin--3" data-plot="3" data-note="（沼川沿い・中央上側）" aria-label="マップ上のNo.3">No.3</button>
+                    <button type="button" class="map-pin map-pin--4" data-plot="4" data-note="（沼川沿い・井戸水・WC側）" aria-label="マップ上のNo.4">No.4</button>
+                    <button type="button" class="map-pin map-pin--5" data-plot="5" data-note="（中央・炊飯棟寄り上側）" aria-label="マップ上のNo.5">No.5</button>
+                    <button type="button" class="map-pin map-pin--6" data-plot="6" data-note="（中央・井戸水・WC寄り）" aria-label="マップ上のNo.6">No.6</button>
+                    <button type="button" class="map-pin map-pin--7" data-plot="7" data-note="（炊飯棟の南側）" aria-label="マップ上のNo.7">No.7</button>
+                    <button type="button" class="map-pin map-pin--8" data-plot="8" data-note="（No.7の南側）" aria-label="マップ上のNo.8">No.8</button>
+                </div>
+
+                <p class="camp-map-box__caption">
+                    ※ ピン位置は目安です。実際の表示に合わせてCSSの <code>.map-pin--1</code> 〜 <code>--8</code> の <code>left</code> / <code>top</code>（%）を微調整できます。
+                </p>
+            </div>
+
+            <div class="plot-common-bar">
+                <div class="plot-common-bar__items">
+                    <span>定員：<strong>各区画 6名まで</strong></span>
+                    <span>試作料金：<strong>1区画 1泊 1,000円</strong></span>
+                </div>
+                <p class="plot-common-bar__sub">※ 全8区画共通条件（空き状況は予約画面で確認）</p>
+            </div>
+
+            <div class="plot-grid" role="group" aria-label="マップで位置を確認する区画番号">
+                <button type="button" class="plot-card is-selected" data-plot="1" data-note="（沼川沿い・北側）" aria-pressed="true"><span class="plot-card__label">PLOT</span><strong>No.1</strong></button>
+                <button type="button" class="plot-card" data-plot="2" data-note="（沼川沿い・No.1の南側）" aria-pressed="false"><span class="plot-card__label">PLOT</span><strong>No.2</strong></button>
+                <button type="button" class="plot-card" data-plot="3" data-note="（沼川沿い・中央上側）" aria-pressed="false"><span class="plot-card__label">PLOT</span><strong>No.3</strong></button>
+                <button type="button" class="plot-card" data-plot="4" data-note="（沼川沿い・井戸水・WC側）" aria-pressed="false"><span class="plot-card__label">PLOT</span><strong>No.4</strong></button>
+                <button type="button" class="plot-card" data-plot="5" data-note="（中央・炊飯棟寄り上側）" aria-pressed="false"><span class="plot-card__label">PLOT</span><strong>No.5</strong></button>
+                <button type="button" class="plot-card" data-plot="6" data-note="（中央・井戸水・WC寄り）" aria-pressed="false"><span class="plot-card__label">PLOT</span><strong>No.6</strong></button>
+                <button type="button" class="plot-card" data-plot="7" data-note="（炊飯棟の南側）" aria-pressed="false"><span class="plot-card__label">PLOT</span><strong>No.7</strong></button>
+                <button type="button" class="plot-card" data-plot="8" data-note="（No.7の南側）" aria-pressed="false"><span class="plot-card__label">PLOT</span><strong>No.8</strong></button>
+            </div>
+
+            <div class="center-action">
+                <a class="button button-dark" href="/booking/">日程を選んで予約する</a>
+            </div>
+        </section>
+
+        <section class="section gear-section" id="gear">
+            <div class="section-heading section-heading-row">
+                <div>
+                    <p class="eyebrow">RENTAL GEAR</p>
+                    <h2>貸出備品一覧</h2>
+                </div>
+                <p class="section-note">
+                    試作用の貸出備品一覧です。数に限りがあります。
+                </p>
+            </div>
+
+            <div class="gear-table-wrap">
+                <table class="gear-table">
+                    <tbody>
+                        <tr>
+                            <th class="gear-table__name" scope="row">テント</th>
+                            <td class="gear-table__desc">宿泊用のテント（試作案内・数に限りあり）</td>
+                            <td class="gear-table__price">¥1,500(税込)</td>
+                        </tr>
+                        <tr>
+                            <th class="gear-table__name" scope="row">タープ</th>
+                            <td class="gear-table__desc">日差し・雨よけ用のタープ（試作案内）</td>
+                            <td class="gear-table__price">¥800(税込)</td>
+                        </tr>
+                        <tr>
+                            <th class="gear-table__name" scope="row">焚火の木</th>
+                            <td class="gear-table__desc">焚き火用の薪（1束あたりの試作目安）</td>
+                            <td class="gear-table__price">¥600(税込)</td>
+                        </tr>
+                        <tr>
+                            <th class="gear-table__name" scope="row">テーブル</th>
+                            <td class="gear-table__desc">折りたたみアウトドアテーブル（試作案内）</td>
+                            <td class="gear-table__price">¥500(税込)</td>
+                        </tr>
+                        <tr>
+                            <th class="gear-table__name" scope="row">チェア</th>
+                            <td class="gear-table__desc">折りたたみアウトドアチェア（1脚あたりの試作目安）</td>
+                            <td class="gear-table__price">¥300(税込)</td>
+                        </tr>
+                        <tr>
+                            <th class="gear-table__name" scope="row">ポータブル電源</th>
+                            <td class="gear-table__desc">充電・電源確保用のポータブル電源（試作案内）</td>
+                            <td class="gear-table__price">¥1,200(税込)</td>
+                        </tr>
+                        <tr>
+                            <th class="gear-table__name" scope="row">LEDランタン</th>
+                            <td class="gear-table__desc">夜間やテント内を照らすLEDランタン（1個あたりの試作目安）</td>
+                            <td class="gear-table__price">¥300(税込)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="section spots-section" id="spots">
+            <div class="section-heading">
+                <p class="eyebrow">AROUND THE CAMP</p>
+                <h2>周辺の自然を楽しむ</h2>
+                <p class="section-lead">
+                    キャンプとあわせて立ち寄れる、鳥栖の水辺スポット。
+                </p>
+            </div>
+
+            <div class="spot-grid">
+                <article class="spot-card">
+                    <div class="spot-number">01</div>
+                    <p class="eyebrow">WATERFALL</p>
+                    <h3>御手洗の滝</h3>
+                    <p>
+                        鳥栖市の案内では、落差22mの滝として紹介されています。
+                        周辺の散策情報を確認してから訪れましょう。
+                    </p>
+                    <a
+                        class="inline-link"
+                        href="https://www.city.tosu.lg.jp/soshiki/18/2390.html"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        公式案内を見る ↗
+                    </a>
+                </article>
+
+                <article class="spot-card spot-card-blue">
+                    <div class="spot-number">02</div>
+                    <p class="eyebrow">RIVER POOL</p>
+                    <h3>沼川河川プール</h3>
+                    <p>
+                        キャンプ場から約1km下流にある水辺スポットです。
+                        開設期間や利用条件は年度ごとの案内を確認してください。
+                    </p>
+                    <a
+                        class="inline-link"
+                        href="https://www.city.tosu.lg.jp/soshiki/18/2400.html"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        鳥栖市の案内を見る ↗
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <section class="access-section" id="access">
+            <div class="access-content">
+                <p class="eyebrow">ACCESS &amp; INFORMATION</p>
+                <h2>お出かけ前に、<br>最新情報を確認</h2>
+                <p>
+                    住所や営業期間、利用上の注意は変更される場合があります。
+                    実際に訪れる場合は、鳥栖市の最新案内をご確認ください。
+                </p>
+                <p class="address">佐賀県鳥栖市立石町</p>
+                <a
+                    class="button button-light"
+                    href="https://www.city.tosu.lg.jp/soshiki/18/2390.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    公式情報を確認する
+                </a>
+            </div>
+            <div class="access-decoration" aria-hidden="true">
+                <span>TOSU</span>
+                <span>SAGA</span>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="brand brand-footer" href="#top">
+            <span class="brand-mark">森</span>
+            <span>
+                <strong>御手洗の滝</strong>
+                <small>PERSONAL PROTOTYPE</small>
+            </span>
+        </a>
+        <p>
+            個人制作の試作サイトです。実際の施設公式サイトではありません。
+            実際の予約や営業情報は、公式案内をご確認ください。
+        </p>
+        <small>© <span data-year></span> Personal Prototype</small>
+    </footer>
+
+    <a class="mobile-booking" href="/booking/">区画を予約する</a>
+
+    <script>
+    (function () {
+        document.querySelectorAll("[data-year]").forEach(function (el) {
+            el.textContent = new Date().getFullYear();
+        });
+
+        var toggle = document.querySelector(".nav-toggle");
+        var nav = document.getElementById("site-nav");
+        if (toggle && nav) {
+            toggle.addEventListener("click", function () {
+                var isOpen = nav.classList.toggle("is-open");
+                toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+            });
+        }
+
+        // 区画ボタン・マップピンの連動強調
+        var plotCards = Array.prototype.slice.call(document.querySelectorAll(".plot-card[data-plot]"));
+        var mapPins = Array.prototype.slice.call(document.querySelectorAll(".map-pin[data-plot]"));
+        var statusName = document.getElementById("selected-plot-name");
+        var statusNote = document.getElementById("selected-plot-note");
+        var mapBox = document.getElementById("camp-map-box");
+
+        function selectPlot(plotNumber, noteText, scrollToMap) {
+            var target = String(plotNumber);
+
+            plotCards.forEach(function (btn) {
+                var active = btn.getAttribute("data-plot") === target;
+                btn.classList.toggle("is-selected", active);
+                btn.setAttribute("aria-pressed", active ? "true" : "false");
+            });
+
+            mapPins.forEach(function (pin) {
+                var active = pin.getAttribute("data-plot") === target;
+                pin.classList.toggle("is-active", active);
+            });
+
+            if (statusName) {
+                statusName.textContent = "No." + target;
+            }
+            if (statusNote && noteText) {
+                statusNote.textContent = noteText;
+            }
+            if (scrollToMap && mapBox) {
+                mapBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+        }
+
+        plotCards.forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                selectPlot(
+                    btn.getAttribute("data-plot"),
+                    btn.getAttribute("data-note"),
+                    true
+                );
+            });
+        });
+
+        mapPins.forEach(function (pin) {
+            pin.addEventListener("click", function () {
+                selectPlot(
+                    pin.getAttribute("data-plot"),
+                    pin.getAttribute("data-note"),
+                    false
+                );
+            });
+        });
+
+        document.querySelectorAll("[data-slideshow]").forEach(function (slider) {
+            var slides = Array.prototype.slice.call(slider.querySelectorAll(".camp-slideshow__img"));
+            var prevBtn = slider.querySelector(".camp-slideshow__btn--prev");
+            var nextBtn = slider.querySelector(".camp-slideshow__btn--next");
+            var dots = Array.prototype.slice.call(slider.querySelectorAll(".camp-slideshow__dot"));
+            var caption = slider.querySelector("[data-caption]");
+
+            if (!slides.length) return;
+
+            var currentIndex = 0;
+
+            function showSlide(index) {
+                currentIndex = ((index % slides.length) + slides.length) % slides.length;
+
+                slides.forEach(function (img, i) {
+                    img.classList.toggle("is-active", i === currentIndex);
+                });
+
+                dots.forEach(function (dot, i) {
+                    var active = i === currentIndex;
+                    dot.classList.toggle("is-active", active);
+                    dot.setAttribute("aria-selected", active ? "true" : "false");
+                });
+
+                if (caption && slides[currentIndex].alt) {
+                    caption.textContent = slides[currentIndex].alt;
+                }
+            }
+
+            if (prevBtn) {
+                prevBtn.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    showSlide(currentIndex - 1);
+                });
+            }
+
+            if (nextBtn) {
+                nextBtn.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    showSlide(currentIndex + 1);
+                });
+            }
+
+            dots.forEach(function (dot, i) {
+                dot.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    showSlide(i);
+                });
+            });
+
+            showSlide(0);
+        });
+    })();
+    </script>
+</body>
+</html>

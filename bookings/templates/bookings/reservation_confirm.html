@@ -1,0 +1,45 @@
+{% extends "bookings/base.html" %}
+
+{% block title %}予約内容の確認 | 御手水の滝キャンプ場{% endblock %}
+
+{% block content %}
+<h1>予約内容の確認</h1>
+
+<p>以下の内容で予約を確定しますか？</p>
+
+{% if error_message %}
+    <p class="notice">{{ error_message }}</p>
+{% endif %}
+
+<div class="summary">
+    <strong>区画・プラン：</strong>{{ preview.site.name }}<br>
+    <strong>チェックイン日：</strong>{{ preview.check_in|date:"Y年n月j日" }}<br>
+    <strong>チェックアウト日：</strong>{{ preview.check_out|date:"Y年n月j日" }}<br>
+    <strong>宿泊日数：</strong>{{ preview.nights }}泊<br>
+    <strong>宿泊人数：</strong>{{ preview.people }}名<br>
+    <strong>予約者氏名：</strong>{{ preview.name }}<br>
+    <strong>電話番号：</strong>{{ preview.phone }}<br>
+    <strong>メールアドレス：</strong>{{ preview.email }}<br>
+    <strong>区画料金（{{ preview.nights }}泊）：</strong>{{ preview.site_price }}円<br>
+    <strong>事前予約備品（{{ preview.nights }}泊分）：</strong>
+    {% if preview.selected_gear %}
+        <ul style="margin: 6px 0;">
+            {% for g in preview.selected_gear %}
+                <li>{{ g.name }}：{{ g.quantity }}{{ g.unit }} × {{ g.nights }}泊（{{ g.subtotal }}円）</li>
+            {% endfor %}
+        </ul>
+        <strong>備品小計（{{ preview.nights }}泊分）：</strong>{{ preview.gear_price }}円<br>
+    {% else %}
+        なし（0円）<br>
+    {% endif %}
+    <strong>合計料金：</strong>{{ preview.total_price }}円
+</div>
+
+<p class="notice">オンライン決済はありません。</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" name="action" value="back">内容を修正する</button>
+    <button type="submit" name="action" value="submit">この内容で予約する</button>
+</form>
+{% endblock %}
