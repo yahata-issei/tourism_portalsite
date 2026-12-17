@@ -1,0 +1,101 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>鳥栖市観光案内｜佐賀県鳥栖市の観光名所・アクセス・予約ポータル</title>
+  <link rel="stylesheet" href="{% static 'common-style.css' %}">
+</head>
+<body>
+
+  <!-- 共通ヘッダー -->
+  <div id="common-header"></div>
+
+  <main>
+    <!-- ヒーローセクション -->
+    <section class="hero">
+      <div class="container">
+        <span class="hero-sub">KYUSHU CROSSROAD — SAGA TOSU</span>
+        <h1>九州の玄関口、佐賀県鳥栖市へようこそ</h1>
+        <p>ショッピングから九千部山麓の清流・滝、歴史あるくすり文化、熱狂のスタジアム観戦まで。魅力あふれる鳥栖市の観光名所をご案内します。</p>
+        <a href="#spots-section" class="hero-btn">観光名所を見る（7選）</a>
+        <a href="/booking/" class="hero-btn">御手水の滝キャンプ場を予約する</a>
+      </div>
+    </section>
+
+    <!-- 観光名所カード一覧 -->
+    <section id="spots-section" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">SIGHTSEEING SPOTS</span>
+          <h2 class="section-title">鳥栖市の観光名所一覧</h2>
+          <p class="section-desc">気になるスポットをクリックすると、見どころ・基本情報・外部予約サイトへのリンクを確認できます。</p>
+        </div>
+
+        <div id="spots-grid" class="spots-grid"></div>
+      </div>
+    </section>
+
+    <!-- アクセスマップ・鳥栖市の概要への案内 -->
+    <section class="guide-links-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">TRAVEL GUIDE</span>
+          <h2 class="section-title">鳥栖市をもっと知る・旅の計画を立てる</h2>
+          <p class="section-desc">九州各地からの交通アクセスや、鳥栖市の歴史・特色・名物グルメはこちらからご覧いただけます。</p>
+        </div>
+
+        <div class="guide-grid">
+          <div class="guide-card">
+            <div>
+              <div class="guide-card-icon">MAP</div>
+              <h3>鳥栖市アクセスマップ</h3>
+              <p>JR鳥栖駅・九州新幹線新鳥栖駅・鳥栖ジャンクションの位置関係や、市内各観光名所への所要時間・移動ルートを分かりやすくまとめています。</p>
+            </div>
+            <a href="/access/" class="btn-outline">アクセスマップ詳細を見る →</a>
+          </div>
+
+          <div class="guide-card">
+            <div>
+              <div class="guide-card-icon">CITY</div>
+              <h3>鳥栖市の概要・歴史とグルメ</h3>
+              <p>人口・面積などの基本データに加え、「田代売薬」「鉄道の街」「スポーツの街」としての歩みや、名物かしわうどん・焼麦をご紹介します。</p>
+            </div>
+            <a href="/about/" class="btn-outline">鳥栖市の概要詳細を見る →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 共通フッター -->
+  <div id="common-footer"></div>
+
+  <script src=></script>
+  <script>"{% static 'kanko-data.js' %}"
+    // 共通ヘッダー・フッター描画
+    renderCommonLayout('top');
+
+    // 観光名所カード一覧を自動生成（クリックで kanko-shosai.html?id=〇 へ遷移）
+    const spotsGrid = document.getElementById('spots-grid');
+    spotsGrid.innerHTML = TOSU_SPOTS.map(spot => `
+      <a href="/spots/?id=${spot.id}" class="spot-card">
+        <div class="spot-card-img-wrap">
+          <img src="${spot.image}" alt="${spot.name}" loading="lazy">
+          <span class="spot-category-badge">${spot.category}</span>
+        </div>
+        <div class="spot-card-body">
+          <div class="spot-card-area">📍 ${spot.area}</div>
+          <h3 class="spot-card-title">${spot.name}</h3>
+          <p class="spot-card-summary">${spot.summary}</p>
+          <span class="spot-card-link">
+            <span>詳細情報・予約へ</span>
+            <span>→</span>
+          </span>
+        </div>
+      </a>
+    `).join('');
+  </script>
+</body>
+</html>

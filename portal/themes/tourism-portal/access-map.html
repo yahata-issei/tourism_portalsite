@@ -1,0 +1,132 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>アクセスマップ｜鳥栖市観光案内</title>
+  <link rel="stylesheet" href="{% static 'common-style.css' %}">
+</head>
+<body>
+
+  <!-- 共通ヘッダー -->
+  <div id="common-header"></div>
+
+  <main>
+    <div class="page-banner">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="/">トップページ</a> &gt; <span>アクセスマップ</span>
+        </div>
+        <h1>鳥栖市アクセスマップ</h1>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="content-box">
+          <h2>市内観光スポット・主要駅・IC位置図</h2>
+          <p style="margin-bottom: 18px; color: var(--text-sub);">
+            九州の交通の要衝「鳥栖ジャンクション」と「JR鳥栖駅」「九州新幹線 新鳥栖駅」を中心に、市内各所の観光名所へスムーズにアクセスできます。
+          </p>
+
+          <!-- 鳥栖市エリアイラストマップ（SVG） -->
+          <div class="map-svg-wrap">
+            <svg viewBox="0 0 860 440" width="100%" height="auto" role="img" aria-label="鳥栖市観光アクセスマップ">
+              <!-- 背景 -->
+              <rect width="860" height="440" fill="#f3f9fe" rx="12" />
+
+              <!-- 九千部山麓エリア（北西部） -->
+              <path d="M 30,30 Q 260,20 340,140 Q 240,210 40,200 Z" fill="#d8eedc" />
+              <text x="80" y="65" fill="#2e7d32" font-size="14" font-weight="bold">九千部山麓・自然渓谷エリア</text>
+
+              <!-- 幹線道路（九州自動車道・長崎自動車道） -->
+              <line x1="560" y1="15" x2="490" y2="425" stroke="#f59e0b" stroke-width="8" stroke-linecap="round" />
+              <line x1="120" y1="245" x2="820" y2="145" stroke="#f59e0b" stroke-width="8" stroke-linecap="round" />
+              <text x="640" y="135" fill="#b45309" font-size="12" font-weight="bold">大分自動車道</text>
+              <text x="150" y="232" fill="#b45309" font-size="12" font-weight="bold">長崎自動車道</text>
+              <text x="515" y="405" fill="#b45309" font-size="12" font-weight="bold">九州自動車道</text>
+
+              <!-- 鳥栖JCT -->
+              <circle cx="535" cy="185" r="14" fill="#d97706" />
+              <text x="556" y="190" fill="#92400e" font-size="14" font-weight="bold">鳥栖JCT・鳥栖IC</text>
+
+              <!-- JR路線 -->
+              <line x1="440" y1="20" x2="360" y2="420" stroke="#005bac" stroke-width="4" stroke-dasharray="8,5" />
+              <line x1="110" y1="330" x2="415" y2="275" stroke="#005bac" stroke-width="4" stroke-dasharray="8,5" />
+
+              <!-- 新鳥栖駅 -->
+              <rect x="235" y="285" width="120" height="32" rx="6" fill="#005bac" />
+              <text x="295" y="306" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">九州新幹線 新鳥栖駅</text>
+
+              <!-- JR鳥栖駅 -->
+              <rect x="360" y="258" width="110" height="32" rx="6" fill="#005bac" />
+              <text x="415" y="279" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">JR鳥栖駅</text>
+
+              <!-- ① 鳥栖プレミアム・アウトレット -->
+              <circle cx="635" cy="88" r="10" fill="#d81b60" />
+              <text x="652" y="93" fill="#222" font-size="13" font-weight="bold">① 鳥栖プレミアム・アウトレット</text>
+
+              <!-- ② 御船山・四阿屋神社 -->
+              <circle cx="215" cy="155" r="10" fill="#2e7d32" />
+              <text x="232" y="160" fill="#222" font-size="13" font-weight="bold">② 御船山・四阿屋神社</text>
+
+              <!-- ③ 中冨記念くすり博物館 -->
+              <circle cx="285" cy="365" r="10" fill="#005bac" />
+              <text x="302" y="370" fill="#222" font-size="13" font-weight="bold">③ 中冨記念くすり博物館</text>
+
+              <!-- ④ 大興善寺 -->
+              <circle cx="430" cy="48" r="10" fill="#d81b60" />
+              <text x="447" y="53" fill="#222" font-size="13" font-weight="bold">④ 大興善寺（つつじ寺）</text>
+
+              <!-- ⑤ 田代公園・朝日山公園 -->
+              <circle cx="220" cy="235" r="10" fill="#2e7d32" />
+              <text x="70" y="220" fill="#222" font-size="13" font-weight="bold">⑤ 朝日山公園・田代公園</text>
+
+              <!-- ⑥ 駅前不動産スタジアム -->
+              <circle cx="450" cy="312" r="10" fill="#d81b60" />
+              <text x="467" y="317" fill="#222" font-size="13" font-weight="bold">⑥ 駅前不動産スタジアム（徒歩3分）</text>
+
+              <!-- ⑦ 御手水の滝 -->
+              <circle cx="135" cy="108" r="10" fill="#2e7d32" />
+              <text x="152" y="113" fill="#222" font-size="13" font-weight="bold">⑦ 御手水の滝（河内町）</text>
+            </svg>
+          </div>
+
+          <div class="access-grid">
+            <div class="access-item">
+              <h3>🚄 新幹線・JRでのアクセス</h3>
+              <p>・JR博多駅からJR鳥栖駅まで快速で約22分<br>
+                 ・九州新幹線「新鳥栖駅」まで博多駅から約12分、熊本駅から約25分<br>
+                 ・JR鹿児島本線と長崎本線の分岐駅として各地へ直結</p>
+            </div>
+            <div class="access-item">
+              <h3>🚗 お車・高速道路でのアクセス</h3>
+              <p>・九州自動車道・長崎自動車道・大分自動車道が交差する「鳥栖JCT」直結<br>
+                 ・福岡ICから鳥栖ICまで約25分<br>
+                 ・市内各観光名所へは鳥栖ICから5〜25分圏内</p>
+            </div>
+            <div class="access-item">
+              <h3>✈️ 飛行機でのアクセス</h3>
+              <p>・福岡空港から地下鉄・JR経由で鳥栖駅まで約35分<br>
+                 ・九州佐賀国際空港から車で約45分</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="back-nav">
+          <a href="/" class="btn-outline">← トップページへ戻る</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 共通フッター -->
+  <div id="common-footer"></div>
+
+  <script src="{% static 'kanko-data.js' %}"></script>
+  <script>
+    renderCommonLayout('access');
+  </script>
+</body>
+</html>

@@ -1,0 +1,728 @@
+/* =========================================
+   共通カラー・基本設定（鳥栖市イメージ）
+========================================= */
+:root {
+  --sagan-blue: #005bac;
+  --sagan-blue-dark: #00407a;
+  --sagan-blue-light: #e8f3fc;
+  --nature-green: #2e7d32;
+  --azalea-pink: #d81b60;
+  --text-main: #222831;
+  --text-sub: #555e68;
+  --bg-base: #f7f9fb;
+  --bg-white: #ffffff;
+  --border-color: #e1e8ef;
+  --shadow-sm: 0 2px 8px rgba(0, 45, 90, 0.06);
+  --shadow-md: 0 8px 24px rgba(0, 45, 90, 0.1);
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  color: var(--text-main);
+  background-color: var(--bg-base);
+  line-height: 1.7;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* =========================================
+   共通ヘッダー
+========================================= */
+.site-header {
+  background-color: var(--bg-white);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 70px;
+}
+
+.site-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--sagan-blue);
+}
+
+.logo-badge {
+  background: linear-gradient(135deg, var(--sagan-blue), var(--azalea-pink));
+  color: #fff;
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border-radius: 6px;
+  letter-spacing: 0.05em;
+}
+
+.global-nav {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.global-nav a {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-main);
+  padding: 6px 4px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.global-nav a:hover,
+.global-nav a.active {
+  color: var(--sagan-blue);
+  border-bottom-color: var(--sagan-blue);
+}
+
+/* =========================================
+   ヒーローバナー（トップページ）
+========================================= */
+.hero {
+  background: linear-gradient(135deg, rgba(0, 64, 122, 0.88), rgba(0, 91, 172, 0.78)),
+    url("https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+  color: #fff;
+  padding: 84px 20px;
+  text-align: center;
+}
+
+.hero-sub {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 14px;
+}
+
+.hero h1 {
+  font-size: 2.3rem;
+  margin-bottom: 16px;
+  line-height: 1.35;
+}
+
+.hero p {
+  max-width: 680px;
+  margin: 0 auto 28px;
+  font-size: 1.02rem;
+  opacity: 0.95;
+}
+
+.hero-btn {
+  display: inline-block;
+  background-color: #fff;
+  color: var(--sagan-blue);
+  font-weight: 700;
+  padding: 13px 30px;
+  border-radius: 30px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.hero-btn:hover {
+  transform: translateY(-2px);
+  background-color: var(--sagan-blue-light);
+}
+
+/* =========================================
+   セクション共通
+========================================= */
+main {
+  flex: 1;
+}
+
+.section {
+  padding: 60px 0;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-tag {
+  color: var(--sagan-blue);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.section-title {
+  font-size: 1.85rem;
+  color: var(--text-main);
+  margin-bottom: 10px;
+}
+
+.section-desc {
+  color: var(--text-sub);
+  font-size: 0.95rem;
+}
+
+/* =========================================
+   観光名所カード一覧（トップページ）
+========================================= */
+.spots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 28px;
+}
+
+.spot-card {
+  background: var(--bg-white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.spot-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+}
+
+.spot-card-img-wrap {
+  position: relative;
+  height: 210px;
+  overflow: hidden;
+  background-color: #dce6f0;
+}
+
+.spot-card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.spot-card:hover .spot-card-img-wrap img {
+  transform: scale(1.06);
+}
+
+.spot-category-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(0, 91, 172, 0.9);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.spot-card-body {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.spot-card-area {
+  font-size: 0.82rem;
+  color: var(--text-sub);
+  margin-bottom: 4px;
+}
+
+.spot-card-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--text-main);
+}
+
+.spot-card-summary {
+  font-size: 0.92rem;
+  color: var(--text-sub);
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.spot-card-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--sagan-blue);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+}
+
+/* =========================================
+   トップページ下部：ガイドナビゲーション
+========================================= */
+.guide-links-section {
+  background-color: var(--sagan-blue-light);
+  padding: 60px 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.guide-card {
+  background: var(--bg-white);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.guide-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.guide-card-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: var(--sagan-blue-light);
+  color: var(--sagan-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.guide-card h3 {
+  font-size: 1.35rem;
+  margin-bottom: 10px;
+}
+
+.guide-card p {
+  color: var(--text-sub);
+  font-size: 0.95rem;
+  margin-bottom: 22px;
+}
+
+.btn-outline {
+  display: inline-block;
+  text-align: center;
+  border: 2px solid var(--sagan-blue);
+  color: var(--sagan-blue);
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: 8px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-outline:hover {
+  background-color: var(--sagan-blue);
+  color: #fff;
+}
+
+/* =========================================
+   サブページ共通（パンくず・ヘッダー帯）
+========================================= */
+.page-banner {
+  background: linear-gradient(135deg, var(--sagan-blue-dark), var(--sagan-blue));
+  color: #fff;
+  padding: 44px 0;
+}
+
+.breadcrumb {
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+  opacity: 0.88;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.page-banner h1 {
+  font-size: 2rem;
+}
+
+/* =========================================
+   観光名所詳細ページ（kanko-shosai.html）
+========================================= */
+.detail-card {
+  background: var(--bg-white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-color);
+  margin-top: -24px;
+  position: relative;
+}
+
+.detail-hero-img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  background-color: #dce6f0;
+}
+
+.detail-body {
+  padding: 36px;
+}
+
+.detail-meta-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.badge-blue {
+  background: var(--sagan-blue);
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.badge-area {
+  background: var(--sagan-blue-light);
+  color: var(--sagan-blue);
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.detail-title {
+  font-size: 2rem;
+  margin-bottom: 18px;
+}
+
+.detail-description {
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: var(--text-main);
+  margin-bottom: 32px;
+}
+
+.highlights-box {
+  background: var(--bg-base);
+  border-left: 4px solid var(--sagan-blue);
+  padding: 20px 24px;
+  border-radius: 0 10px 10px 0;
+  margin-bottom: 32px;
+}
+
+.highlights-box h3 {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  color: var(--sagan-blue);
+}
+
+.highlights-box ul {
+  padding-left: 20px;
+}
+
+.highlights-box li {
+  margin-bottom: 6px;
+}
+
+.info-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 36px;
+}
+
+.info-table th,
+.info-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.info-table th {
+  width: 180px;
+  background-color: var(--bg-base);
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+/* 外部予約CTAエリア */
+.reservation-cta-box {
+  background: linear-gradient(135deg, #f0f7ff, #e6f2ff);
+  border: 2px solid var(--sagan-blue);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.reservation-cta-box h3 {
+  font-size: 1.25rem;
+  color: var(--sagan-blue-dark);
+  margin-bottom: 8px;
+}
+
+.reservation-cta-box p {
+  font-size: 0.92rem;
+  color: var(--text-sub);
+  margin-bottom: 20px;
+}
+
+.cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+}
+
+.btn-reserve {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--azalea-pink);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 15px 32px;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(216, 27, 96, 0.3);
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.btn-reserve:hover {
+  background-color: #b71550;
+  transform: translateY(-2px);
+}
+
+.btn-asobo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--bg-white);
+  color: var(--sagan-blue);
+  border: 2px solid var(--sagan-blue);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 13px 24px;
+  border-radius: 10px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-asobo:hover {
+  background-color: var(--sagan-blue);
+  color: #fff;
+}
+
+.back-nav {
+  text-align: center;
+  padding-top: 12px;
+}
+
+/* =========================================
+   アクセスマップ・概要ページ用コンポーネント
+========================================= */
+.content-box {
+  background: var(--bg-white);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+  margin-bottom: 32px;
+}
+
+.content-box h2 {
+  font-size: 1.45rem;
+  color: var(--sagan-blue);
+  border-bottom: 2px solid var(--sagan-blue-light);
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+.map-svg-wrap {
+  background: #eef6fc;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 24px;
+  overflow-x: auto;
+}
+
+.access-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.access-item {
+  background: var(--bg-base);
+  padding: 22px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+}
+
+.access-item h3 {
+  font-size: 1.1rem;
+  color: var(--sagan-blue-dark);
+  margin-bottom: 10px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  background: var(--sagan-blue-light);
+  padding: 20px;
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--text-sub);
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--sagan-blue-dark);
+}
+
+.feature-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 22px;
+}
+
+.feature-card {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 22px;
+}
+
+.feature-card h3 {
+  color: var(--nature-green);
+  margin-bottom: 8px;
+  font-size: 1.12rem;
+}
+
+/* =========================================
+   共通フッター
+========================================= */
+.site-footer {
+  background-color: #1a2634;
+  color: #cbd5e1;
+  padding: 44px 0 24px;
+  margin-top: auto;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-brand h3 {
+  color: #fff;
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.footer-brand p {
+  font-size: 0.88rem;
+  max-width: 380px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+}
+
+.footer-links a {
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover {
+  color: #fff;
+}
+
+.footer-copy {
+  text-align: center;
+  font-size: 0.82rem;
+  padding-top: 20px;
+  opacity: 0.75;
+}
+
+@media (max-width: 680px) {
+  .header-inner {
+    flex-direction: column;
+    height: auto;
+    padding: 12px 0;
+    gap: 10px;
+  }
+  .hero h1 {
+    font-size: 1.7rem;
+  }
+  .detail-hero-img {
+    height: 250px;
+  }
+  .detail-body {
+    padding: 22px;
+  }
+  .info-table th {
+    width: 120px;
+  }
+}
