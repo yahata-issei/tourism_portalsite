@@ -8,53 +8,7 @@ from .models import Booking, Site
 
 PENDING_BOOKING_SESSION_KEY = "pending_booking_data"
 BOOKING_HISTORY_SESSION_KEY = "booking_history_codes"
-BOOKING_GEAR_HISTORY_SESSION_KEY = "booking_gear_history_map"
 CALENDAR_DAYS = 14
-
-RENTAL_GEAR_CATALOG = [
-    {"key": "gear_tent", "name": "テント", "unit": "張", "price": 1500},
-    {"key": "gear_tarp", "name": "タープ", "unit": "張", "price": 800},
-    {"key": "gear_firewood", "name": "焚火の木", "unit": "束", "price": 600},
-    {"key": "gear_table", "name": "テーブル", "unit": "台", "price": 500},
-    {"key": "gear_chair", "name": "チェア", "unit": "脚", "price": 300},
-    {"key": "gear_power_station", "name": "ポータブル電源", "unit": "台", "price": 1200},
-    {"key": "gear_lantern", "name": "LEDランタン", "unit": "個", "price": 300},
-]
-
-
-def _extract_gear_quantities(source_dict):
-    quantities = {}
-    for item in RENTAL_GEAR_CATALOG:
-        key = item["key"]
-        try:
-            qty = int(source_dict.get(key, 0) or 0)
-        except (TypeError, ValueError):
-            qty = 0
-        quantities[key] = max(qty, 0)
-    return quantities
-
-
-def _build_selected_gear_list(quantities, nights=1):
-    effective_nights = max(int(nights or 0), 0)
-    selected = []
-    gear_total = 0
-    for item in RENTAL_GEAR_CATALOG:
-        qty = quantities.get(item["key"], 0)
-        if qty > 0:
-            subtotal = qty * item["price"] * effective_nights
-            gear_total += subtotal
-            selected.append(
-                {
-                    "key": item["key"],
-                    "name": item["name"],
-                    "unit": item["unit"],
-                    "price": item["price"],
-                    "quantity": qty,
-                    "nights": effective_nights,
-                    "subtotal": subtotal,
-                }
-            )
-    return selected, gear_total
 
 
 def _build_preview_data(raw_data):
@@ -65,20 +19,13 @@ def _build_preview_data(raw_data):
     check_in = date.fromisoformat(raw_data["check_in"])
     check_out = date.fromisoformat(raw_data["check_out"])
     nights = max((check_out - check_in).days, 0)
-    site_price = nights * site.price_per_night
-
-    quantities = _extract_gear_quantities(raw_data)
-    selected_gear, gear_price = _build_selected_gear_list(quantities, nights=nights)
-    total_price = site_price + gear_price
+    total_price = nights * site.price_per_night
 
     return {
         "site": site,
         "check_in": check_in,
         "check_out": check_out,
         "nights": nights,
-        "site_price": site_price,
-        "selected_gear": selected_gear,
-        "gear_price": gear_price,
         "total_price": total_price,
         "people": raw_data["people"],
         "name": raw_data["name"],
@@ -87,11 +34,10 @@ def _build_preview_data(raw_data):
     }
 
 
-def _get_session_bookings_with_totals(history_codes, gear_history_map=None):
+def _get_session_bookings_with_totals(history_codes):
     if not history_codes:
         return []
 
-    gear_map = gear_history_map or {}
     bookings_by_code = {
         str(booking.reservation_code): booking
         for booking in Booking.objects.select_related("site").filter(
@@ -101,23 +47,16 @@ def _get_session_bookings_with_totals(history_codes, gear_history_map=None):
 
     items = []
     for code in history_codes:
-        code_str = str(code)
-        booking = bookings_by_code.get(code_str)
+        booking = bookings_by_code.get(str(code))
         if not booking:
             continue
         nights = max((booking.check_out - booking.check_in).days, 0)
-        site_price = nights * booking.site.price_per_night
-        quantities = _extract_gear_quantities(gear_map.get(code_str, {}))
-        selected_gear, gear_price = _build_selected_gear_list(quantities, nights=nights)
-        total_price = site_price + gear_price
+        total_price = nights * booking.site.price_per_night
 
         items.append(
             {
                 "booking": booking,
                 "nights": nights,
-                "site_price": site_price,
-                "selected_gear": selected_gear,
-                "gear_price": gear_price,
                 "total_price": total_price,
             }
         )
@@ -183,9 +122,6 @@ def reservation_create(request):
                 "phone": form.cleaned_data["phone"],
                 "email": form.cleaned_data["email"],
             }
-            for item in RENTAL_GEAR_CATALOG:
-                key = item["key"]
-                pending_payload[key] = form.cleaned_data.get(key, 0)
 
             request.session[PENDING_BOOKING_SESSION_KEY] = pending_payload
             return redirect("bookings:confirm")
@@ -201,16 +137,12 @@ def reservation_create(request):
                 "phone": pending_data.get("phone"),
                 "email": pending_data.get("email"),
             }
-            for item in RENTAL_GEAR_CATALOG:
-                key = item["key"]
-                initial_data[key] = pending_data.get(key, 0)
             form = BookingForm(initial=initial_data)
         else:
             form = BookingForm()
 
     history_codes = request.session.get(BOOKING_HISTORY_SESSION_KEY, [])
-    gear_history_map = request.session.get(BOOKING_GEAR_HISTORY_SESSION_KEY, {})
-    booking_history = _get_session_bookings_with_totals(history_codes, gear_history_map)
+    booking_history = _get_session_bookings_with_totals(history_codes)
     calendar = _build_availability_calendar()
 
     return render(
@@ -272,12 +204,6 @@ def reservation_confirm(request):
                     booking.save()
 
                     code_str = str(booking.reservation_code)
-                    gear_history_map = request.session.get(
-                        BOOKING_GEAR_HISTORY_SESSION_KEY, {}
-                    )
-                    gear_history_map[code_str] = _extract_gear_quantities(pending_data)
-                    request.session[BOOKING_GEAR_HISTORY_SESSION_KEY] = gear_history_map
-
                     request.session.pop(PENDING_BOOKING_SESSION_KEY, None)
                     history_codes = request.session.get(BOOKING_HISTORY_SESSION_KEY, [])
                     if code_str not in history_codes:
@@ -302,15 +228,7 @@ def reservation_confirm(request):
 def reservation_complete(request, code):
     booking = get_object_or_404(Booking, reservation_code=code)
     nights = max((booking.check_out - booking.check_in).days, 0)
-    site_price = nights * booking.site.price_per_night
-
-    gear_history_map = request.session.get(BOOKING_GEAR_HISTORY_SESSION_KEY, {})
-    quantities = _extract_gear_quantities(
-        gear_history_map.get(str(booking.reservation_code), {})
-    )
-    selected_gear, gear_price = _build_selected_gear_list(quantities, nights=nights)
-    total_price = site_price + gear_price
-
+    total_price = nights * booking.site.price_per_night
     is_cancelled = booking.status == getattr(Booking.Status, "CANCELLED", "CANCELLED")
 
     return render(
@@ -319,9 +237,6 @@ def reservation_complete(request, code):
         {
             "booking": booking,
             "nights": nights,
-            "site_price": site_price,
-            "selected_gear": selected_gear,
-            "gear_price": gear_price,
             "total_price": total_price,
             "is_cancelled": is_cancelled,
         },
