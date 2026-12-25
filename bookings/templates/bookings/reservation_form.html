@@ -6,7 +6,7 @@
 <h1>キャンプ場の区画予約</h1>
 
 <p class="notice">
-    1区画の定員は6名、料金は1泊1,000円です。貸出備品は1泊あたりの料金で、宿泊日数に応じて加算されます。
+    1区画の定員は6名、料金は1泊1,000円です。
     入力後、次の確認画面で内容をご確認のうえ予約を確定してください。オンライン決済はありません。
 </p>
 <p class="help">
@@ -70,14 +70,7 @@
                 <strong>状況：</strong>{% if item.booking.status == "CANCELLED" %}キャンセル済み{% else %}予約確定{% endif %}<br>
                 <strong>区画：</strong>{{ item.booking.site.name }}<br>
                 <strong>日程：</strong>{{ item.booking.check_in|date:"Y年n月j日" }} 〜 {{ item.booking.check_out|date:"Y年n月j日" }}（{{ item.nights }}泊）<br>
-                <strong>人数・予約者：</strong>{{ item.booking.people }}名 / {{ item.booking.name }}<br>
-                {% if item.selected_gear %}
-                    <strong>事前予約備品（{{ item.nights }}泊分）：</strong>
-                    {% for g in item.selected_gear %}
-                        {{ g.name }}×{{ g.quantity }}{% if not forloop.last %}、{% endif %}
-                    {% endfor %}
-                    （備品計 {{ item.gear_price }}円）<br>
-                {% endif %}
+                <strong>人数・予約者：</strong>{{ item.booking.people }}名 / {{ item.booking.name }}<br
                 <strong>合計料金：</strong>{{ item.total_price }}円<br>
                 <a class="button" href="{% url 'bookings:complete' code=item.booking.reservation_code %}">
                     詳細を確認する
@@ -141,52 +134,6 @@
         {{ form.email }}
         {{ form.email.errors }}
     </div>
-
-    <fieldset style="margin: 20px 0; padding: 16px; border: 1px solid #ccc; border-radius: 8px;">
-        <legend><strong>事前予約する貸出備品（1泊あたりの単価・必要なものだけ数量を入力）</strong></legend>
-
-        <div>
-            <label for="{{ form.gear_tent.id_for_label }}">{{ form.gear_tent.label }}</label>
-            {{ form.gear_tent }}
-            {{ form.gear_tent.errors }}
-        </div>
-
-        <div>
-            <label for="{{ form.gear_tarp.id_for_label }}">{{ form.gear_tarp.label }}</label>
-            {{ form.gear_tarp }}
-            {{ form.gear_tarp.errors }}
-        </div>
-
-        <div>
-            <label for="{{ form.gear_firewood.id_for_label }}">{{ form.gear_firewood.label }}</label>
-            {{ form.gear_firewood }}
-            {{ form.gear_firewood.errors }}
-        </div>
-
-        <div>
-            <label for="{{ form.gear_table.id_for_label }}">{{ form.gear_table.label }}</label>
-            {{ form.gear_table }}
-            {{ form.gear_table.errors }}
-        </div>
-
-        <div>
-            <label for="{{ form.gear_chair.id_for_label }}">{{ form.gear_chair.label }}</label>
-            {{ form.gear_chair }}
-            {{ form.gear_chair.errors }}
-        </div>
-
-        <div>
-            <label for="{{ form.gear_power_station.id_for_label }}">{{ form.gear_power_station.label }}</label>
-            {{ form.gear_power_station }}
-            {{ form.gear_power_station.errors }}
-        </div>
-
-        <div>
-            <label for="{{ form.gear_lantern.id_for_label }}">{{ form.gear_lantern.label }}</label>
-            {{ form.gear_lantern }}
-            {{ form.gear_lantern.errors }}
-        </div>
-    </fieldset>
 
     <button type="submit">入力内容を確認する</button>
 </form>

@@ -47,77 +47,12 @@ class BookingForm(forms.Form):
         max_length=254,
     )
 
-    # 事前予約する貸出備品（数量）
-    gear_tent = forms.IntegerField(
-        label="テント（1張 ¥1,500）",
-        min_value=0,
-        max_value=10,
-        initial=0,
-        required=False,
-    )
-    gear_tarp = forms.IntegerField(
-        label="タープ（1張 ¥800）",
-        min_value=0,
-        max_value=10,
-        initial=0,
-        required=False,
-    )
-    gear_firewood = forms.IntegerField(
-        label="焚火の木（1束 ¥600）",
-        min_value=0,
-        max_value=30,
-        initial=0,
-        required=False,
-    )
-    gear_table = forms.IntegerField(
-        label="テーブル（1台 ¥500）",
-        min_value=0,
-        max_value=10,
-        initial=0,
-        required=False,
-    )
-    gear_chair = forms.IntegerField(
-        label="チェア（1脚 ¥300）",
-        min_value=0,
-        max_value=20,
-        initial=0,
-        required=False,
-    )
-    gear_power_station = forms.IntegerField(
-        label="ポータブル電源（1台 ¥1,200）",
-        min_value=0,
-        max_value=10,
-        initial=0,
-        required=False,
-    )
-    gear_lantern = forms.IntegerField(
-        label="LEDランタン（1個 ¥300）",
-        min_value=0,
-        max_value=20,
-        initial=0,
-        required=False,
-    )
-
     def clean(self):
         cleaned_data = super().clean()
         site = cleaned_data.get("site")
         check_in = cleaned_data.get("check_in")
         check_out = cleaned_data.get("check_out")
         people = cleaned_data.get("people")
-
-        gear_fields = [
-            "gear_tent",
-            "gear_tarp",
-            "gear_firewood",
-            "gear_table",
-            "gear_chair",
-            "gear_power_station",
-            "gear_lantern",
-        ]
-        for field_name in gear_fields:
-            val = cleaned_data.get(field_name)
-            if val is None:
-                cleaned_data[field_name] = 0
 
         if check_in and check_in < date.today():
             self.add_error("check_in", "過去の日付は選択できません。")

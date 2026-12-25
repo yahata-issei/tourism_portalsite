@@ -801,82 +801,6 @@
             text-align: center;
         }
 
-        /* 貸出備品一覧（シンプル表＋枠にほんのり色） */
-        .gear-section {
-            background: var(--paper);
-        }
-
-        .gear-table-wrap {
-            max-width: 1080px;
-            margin: 0 auto;
-            overflow-x: auto;
-            border: 1.5px solid #b5d4c6;
-            border-radius: 12px;
-            background: #ffffff;
-            box-shadow: 0 6px 18px rgba(34, 115, 88, 0.06);
-        }
-
-        .gear-table {
-            width: 100%;
-            min-width: 560px;
-            border-collapse: collapse;
-            background: #ffffff;
-        }
-
-        .gear-table tr {
-            border-bottom: 1px solid #d4e6de;
-            transition: background 150ms ease;
-        }
-
-        .gear-table tr:nth-child(even) {
-            background: #f9fcfa;
-        }
-
-        .gear-table tr:nth-child(odd) {
-            background: #ffffff;
-        }
-
-        .gear-table tr:last-child {
-            border-bottom: none;
-        }
-
-        .gear-table tr:hover {
-            background: #eef7f3;
-        }
-
-        .gear-table th,
-        .gear-table td {
-            padding: 18px 22px;
-            vertical-align: middle;
-        }
-
-        .gear-table__name {
-            width: 22%;
-            color: var(--ink);
-            font-size: 0.96rem;
-            font-weight: 700;
-            text-align: left;
-            border-right: 1px solid #dcebe4;
-        }
-
-        .gear-table__desc {
-            width: 54%;
-            color: #4f635a;
-            font-size: 0.9rem;
-            font-weight: 500;
-            text-align: left;
-            border-right: 1px solid #dcebe4;
-        }
-
-        .gear-table__price {
-            width: 24%;
-            color: var(--ink);
-            font-size: 0.96rem;
-            font-weight: 700;
-            text-align: right;
-            white-space: nowrap;
-        }
-
         .section-lead {
             color: var(--muted);
             font-weight: 600;
@@ -1184,11 +1108,6 @@
                 font-size: 1rem;
             }
 
-            .gear-table th,
-            .gear-table td {
-                padding: 14px 14px;
-            }
-
             .access-section {
                 margin: 0 12px;
                 min-height: 360px;
@@ -1266,7 +1185,6 @@
         <nav class="site-nav" id="site-nav">
             <a href="#camp">キャンプ場</a>
             <a href="#plots">区画・料金</a>
-            <a href="#gear">貸出備品</a>
             <a href="#spots">周辺観光</a>
             <a href="#access">アクセス</a>
             <a class="nav-booking" href="/booking/">区画を予約する</a>
@@ -1443,60 +1361,6 @@
 
             <div class="center-action">
                 <a class="button button-dark" href="/booking/">日程を選んで予約する</a>
-            </div>
-        </section>
-
-        <section class="section gear-section" id="gear">
-            <div class="section-heading section-heading-row">
-                <div>
-                    <p class="eyebrow">RENTAL GEAR</p>
-                    <h2>貸出備品一覧</h2>
-                </div>
-                <p class="section-note">
-                    試作用の貸出備品一覧です。数に限りがあります。
-                </p>
-            </div>
-
-            <div class="gear-table-wrap">
-                <table class="gear-table">
-                    <tbody>
-                        <tr>
-                            <th class="gear-table__name" scope="row">テント</th>
-                            <td class="gear-table__desc">宿泊用のテント（試作案内・数に限りあり）</td>
-                            <td class="gear-table__price">¥1,500(税込)</td>
-                        </tr>
-                        <tr>
-                            <th class="gear-table__name" scope="row">タープ</th>
-                            <td class="gear-table__desc">日差し・雨よけ用のタープ（試作案内）</td>
-                            <td class="gear-table__price">¥800(税込)</td>
-                        </tr>
-                        <tr>
-                            <th class="gear-table__name" scope="row">焚火の木</th>
-                            <td class="gear-table__desc">焚き火用の薪（1束あたりの試作目安）</td>
-                            <td class="gear-table__price">¥600(税込)</td>
-                        </tr>
-                        <tr>
-                            <th class="gear-table__name" scope="row">テーブル</th>
-                            <td class="gear-table__desc">折りたたみアウトドアテーブル（試作案内）</td>
-                            <td class="gear-table__price">¥500(税込)</td>
-                        </tr>
-                        <tr>
-                            <th class="gear-table__name" scope="row">チェア</th>
-                            <td class="gear-table__desc">折りたたみアウトドアチェア（1脚あたりの試作目安）</td>
-                            <td class="gear-table__price">¥300(税込)</td>
-                        </tr>
-                        <tr>
-                            <th class="gear-table__name" scope="row">ポータブル電源</th>
-                            <td class="gear-table__desc">充電・電源確保用のポータブル電源（試作案内）</td>
-                            <td class="gear-table__price">¥1,200(税込)</td>
-                        </tr>
-                        <tr>
-                            <th class="gear-table__name" scope="row">LEDランタン</th>
-                            <td class="gear-table__desc">夜間やテント内を照らすLEDランタン（1個あたりの試作目安）</td>
-                            <td class="gear-table__price">¥300(税込)</td>
-                        </tr>
-                    </tbody>
-                </table>
             </div>
         </section>
 
